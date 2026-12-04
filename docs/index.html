@@ -502,6 +502,58 @@
     }
 
     /* Interactive Ecosystem Explorer */
+    .topology-banner {
+      margin-block-end: 1.5rem;
+      border-radius: var(--radius-lg);
+      background: #070b14;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .topology-banner-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.7rem 1rem;
+      background: #0e172a;
+      border-block-end: 1px solid rgba(148, 163, 184, 0.18);
+      color: #cbd5e1;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .topology-tabs {
+      display: inline-flex;
+      gap: 0.35rem;
+    }
+
+    .topo-btn {
+      padding: 0.32rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: transparent;
+      color: #cbd5e1;
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .topo-btn[aria-pressed="true"] {
+      background: #2563eb;
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+
+    .topology-banner img {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+    }
+
     .eco-layout {
       display: grid;
       grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
@@ -1418,6 +1470,24 @@
           </p>
         </div>
 
+        <figure class="topology-banner" style="margin-inline:0;">
+          <div class="topology-banner-bar">
+            <span id="topo-caption">Closed-Loop Ecosystem Topology · 6 Google AI Pro Quota Pools</span>
+            <div class="topology-tabs" role="group" aria-label="Switch architecture diagram">
+              <button type="button" class="topo-btn" data-topo-view="loop" aria-pressed="true">6-Pool Topology</button>
+              <button type="button" class="topo-btn" data-topo-view="hooks" aria-pressed="false">5 Hooks &amp; Run Card</button>
+            </div>
+          </div>
+          <img
+            id="topo-img"
+            src="assets/ecosystem-loop.svg"
+            alt="Gemini Full-Stack closed-loop architecture connecting Antigravity Orchestrator, Gemini Web App, AI Studio, Gemini CLI, Gemini Notebook, Colab GPU v1.2, Private GitHub Hub, and Google Drive/Docs/Sheets"
+            width="1280"
+            height="720"
+            loading="eager"
+          />
+        </figure>
+
         <div class="eco-layout">
           <div class="eco-groups">
             <div class="eco-tier-box">
@@ -2083,7 +2153,33 @@ python "$HOME\.gemini\config\plugins\gemini-fullstack\fullstack.py" offload `
         if (target) copyText(target.textContent, btn);
       });
 
-      // 3. Interactive Ecosystem Explorer
+      // 3. Interactive Ecosystem Explorer & Topology Banner Switcher
+      const topoImg = document.getElementById("topo-img");
+      const topoCaption = document.getElementById("topo-caption");
+      const topoBtns = document.querySelectorAll(".topo-btn");
+      const TOPO_VIEWS = {
+        loop: {
+          src: "assets/ecosystem-loop.svg",
+          alt: "Gemini Full-Stack closed-loop architecture connecting Antigravity Orchestrator, Gemini Web App, AI Studio, Gemini CLI, Gemini Notebook, Colab GPU v1.2, Private GitHub Hub, and Google Drive/Docs/Sheets",
+          caption: "Closed-Loop Ecosystem Topology · 6 Google AI Pro Quota Pools"
+        },
+        hooks: {
+          src: "assets/hooks-runcard.svg",
+          alt: "Gemini Full-Stack 5 fail-open Antigravity lifecycle hooks pipeline alongside fullstack.py doctor telemetry and Colab v1.2 JSON Run Card",
+          caption: "5 Fail-Open Lifecycle Hooks (<150ms) · Doctor Telemetry & Colab v1.2 Run Card"
+        }
+      };
+      topoBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const view = TOPO_VIEWS[btn.dataset.topoView];
+          if (!view) return;
+          topoBtns.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+          topoImg.src = view.src;
+          topoImg.alt = view.alt;
+          topoCaption.textContent = view.caption;
+        });
+      });
+
       const NODES = {
         "antigravity": {
           badge: "Core Orchestrator", badgeClass: "badge-blue",

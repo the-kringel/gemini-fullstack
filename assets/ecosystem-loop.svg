@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070b14"/>
+      <stop offset="50%" stop-color="#0d1526"/>
+      <stop offset="100%" stop-color="#0a1020"/>
+    </linearGradient>
+    <radialGradient id="glowBlue" cx="50%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#4285F4" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#4285F4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGreen" cx="82%" cy="22%" r="32%">
+      <stop offset="0%" stop-color="#34A853" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#34A853" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRed" cx="80%" cy="82%" r="30%">
+      <stop offset="0%" stop-color="#EA4335" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#EA4335" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gBorder" x1="470" y1="250" x2="810" y2="470" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4285F4"/>
+      <stop offset="35%" stop-color="#34A853"/>
+      <stop offset="70%" stop-color="#FBBC05"/>
+      <stop offset="100%" stop-color="#EA4335"/>
+    </linearGradient>
+    <linearGradient id="starGrad" x1="612" y1="306" x2="668" y2="362" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#93C5FD"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#glowBlue)"/>
+  <rect width="1280" height="720" fill="url(#glowGreen)"/>
+  <rect width="1280" height="720" fill="url(#glowRed)"/>
+
+  <!-- Subtle blueprint grid -->
+  <g stroke="#1e293b" stroke-opacity="0.35" stroke-width="1">
+    <path d="M0 120 H1280 M0 240 H1280 M0 360 H1280 M0 480 H1280 M0 600 H1280"/>
+    <path d="M160 0 V720 M320 0 V720 M480 0 V720 M640 0 V720 M800 0 V720 M960 0 V720 M1120 0 V720"/>
+  </g>
+
+  <!-- Header label -->
+  <rect x="44" y="34" width="386" height="36" rx="18" fill="#111c34" stroke="#2a3f66" stroke-width="1.5"/>
+  <circle cx="68" cy="52" r="5" fill="#34A853"/>
+  <text x="86" y="57" fill="#93C5FD" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="0.06em">GEMINI-FULLSTACK v1.0 · CLOSED-LOOP TOPOLOGY</text>
+
+  <rect x="970" y="34" width="266" height="36" rx="18" fill="#111c34" stroke="#2a3f66" stroke-width="1.5"/>
+  <text x="1103" y="57" text-anchor="middle" fill="#cbd5e1" font-family="Cascadia Code, Consolas, monospace" font-size="13" font-weight="600">6 Quota Pools · 5 Hooks · 0 Deps</text>
+
+  <!-- Connection lines from center hub -->
+  <g stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 6" opacity="0.72">
+    <line x1="472" y1="312" x2="366" y2="206" stroke="#4285F4"/>
+    <line x1="472" y1="360" x2="366" y2="360" stroke="#FBBC05"/>
+    <line x1="472" y1="408" x2="366" y2="518" stroke="#A78BFA"/>
+    <line x1="808" y1="312" x2="914" y2="206" stroke="#34A853"/>
+    <line x1="808" y1="360" x2="914" y2="360" stroke="#34D399"/>
+    <line x1="808" y1="408" x2="914" y2="518" stroke="#EA4335"/>
+  </g>
+
+  <!-- Orbital rings behind central hub -->
+  <ellipse cx="640" cy="360" rx="228" ry="118" transform="rotate(-18 640 360)" stroke="#60A5FA" stroke-opacity="0.22" stroke-width="2"/>
+  <ellipse cx="640" cy="360" rx="228" ry="118" transform="rotate(18 640 360)" stroke="#34D399" stroke-opacity="0.22" stroke-width="2"/>
+
+  <!-- Center Hub: Antigravity Orchestrator -->
+  <rect x="472" y="252" width="336" height="216" rx="26" fill="#0d1629" stroke="url(#gBorder)" stroke-width="3.5"/>
+  <circle cx="640" cy="322" r="34" fill="#111d36" stroke="#60A5FA" stroke-opacity="0.5" stroke-width="2"/>
+  <path d="M640 296 C642 312 650 320 666 322 C650 324 642 332 640 348 C638 332 630 324 614 322 C630 320 638 312 640 296 Z" fill="url(#starGrad)"/>
+  <text x="640" y="388" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, system-ui, sans-serif" font-size="22" font-weight="800">Antigravity Orchestrator</text>
+  <text x="640" y="413" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, system-ui, sans-serif" font-size="14">5 Fail-Open Hooks (&lt;150ms) · Pure Stdlib Python</text>
+  <rect x="526" y="428" width="228" height="26" rx="13" fill="#162442" stroke="#2c4470"/>
+  <text x="640" y="445" text-anchor="middle" fill="#60A5FA" font-family="Cascadia Code, Consolas, monospace" font-size="12" font-weight="600">~/.gemini/fullstack/handoffs/</text>
+
+  <!-- Left 1: Gemini Web App -->
+  <rect x="34" y="136" width="332" height="128" rx="18" fill="#101a2e" stroke="#4285F4" stroke-opacity="0.6" stroke-width="2"/>
+  <circle cx="60" cy="166" r="7" fill="#4285F4"/>
+  <text x="78" y="171" fill="#f1f5f9" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700">Gemini Web App</text>
+  <text x="54" y="198" fill="#94a3b8" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5">fullstack-planner skill · Architecture &amp; mobile</text>
+  <text x="54" y="218" fill="#94a3b8" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5">Reads live &lt;=16 KiB snapshots &amp; Run Cards</text>
+  <text x="54" y="246" fill="#60A5FA" font-family="Cascadia Code, Consolas, monospace" font-size="11.5">Quota: Consumer AI Pro / Ultra</text>
+
+  <!-- Left 2: AI Studio + Gemini CLI -->
+  <rect x="34" y="296" width="332" height="128" rx="18" fill="#101a2e" stroke="#FBBC05" stroke-opacity="0.6" stroke-width="2"/>
+  <circle cx="60" cy="326" r="7" fill="#FBBC05"/>
+  <text x="78" y="331" fill="#f1f5f9" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700">AI Studio + Gemini CLI</text>
+  <text x="54" y="358" fill="#94a3b8" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5">Path A: Web Pro 1M+ context &amp; Build (0 key)</text>
+  <text x="54" y="378" fill="#94a3b8" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5">Path B: ~1,500 req/day headless CLI triage</text>
+  <text x="54" y="406" fill="#FCD34D" font-family="Cascadia Code, Consolas, monospace" font-size="11.5">fullstack.py offload --provider auto</text>
+
+  <!-- Left 3: Private GitHub Hub -->
+  <rect x="34" y="456" width="332" height="128" rx="18" fill="#101a2e" stroke="#A78BFA" stroke-opacity="0.6" stroke-width="2"/>
+  <circle cx="60" cy="486" r="7" fill="#A78BFA"/>
+  <text x="78" y="491" fill="#f1f5f9" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700">Private GitHub Hub (1A)</text>
+  <text x="54" y="518" fill="#94a3b8" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5">Zero-touch code repos · auto projects/INDEX.md</text>
+  <text x="54" y="538" fill="#94a3b8" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5">snapshot.md · inbox/old/ · runs/*.json</text>
+  <text x="54" y="566" fill="#C4B5FD" font-family="Cascadia Code, Consolas, monospace" font-size="11.5">gh CLI · Secret-scanned at write time</text>
+
+  <!-- Right 1: Gemini Notebook -->
+  <rect x="914" y="136" width="332" height="128" rx="18" fill="#101a2e" stroke="#34A853" stroke-opacity="0.6" stroke-width="2"/>
+  <circle cx="940" cy="166" r="7" fill="#34A853"/>
+  <text x="958" y="171" fill="#f1f5f9" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700">Gemini Notebook</text>
+  <text x="934" y="198" fill="#94a3b8" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5">Grounded RAG research &amp; Audio Overviews</text>
+  <text x="934" y="218" fill="#94a3b8" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5">Mid-build detour at 0 Antigravity quota</text>
+  <text x="934" y="246" fill="#4ADE80" font-family="Cascadia Code, Consolas, monospace" font-size="11.5">Tier 1 Drive · Tier 2 ADC MCP Proxy</text>
+
+  <!-- Right 2: Google Drive / Docs / Sheets -->
+  <rect x="914" y="296" width="332" height="128" rx="18" fill="#101a2e" stroke="#34D399" stroke-opacity="0.6" stroke-width="2"/>
+  <circle cx="940" cy="326" r="7" fill="#34D399"/>
+  <text x="958" y="331" fill="#f1f5f9" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700">Drive · Docs · Sheets (1B)</text>
+  <text x="934" y="358" fill="#94a3b8" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5">ML-Hub/ binaries · AGY-Handoff/ $0 fallback</text>
+  <text x="934" y="378" fill="#94a3b8" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5">9-column Google Sheets Run Card ledger</text>
+  <text x="934" y="406" fill="#6EE7B7" font-family="Cascadia Code, Consolas, monospace" font-size="11.5">Official gdrive / gdocs / gsheets</text>
+
+  <!-- Right 3: Google Colab GPU v1.2 -->
+  <rect x="914" y="456" width="332" height="128" rx="18" fill="#101a2e" stroke="#EA4335" stroke-opacity="0.6" stroke-width="2"/>
+  <circle cx="940" cy="486" r="7" fill="#EA4335"/>
+  <text x="958" y="491" fill="#f1f5f9" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700">Colab GPU Bridge v1.2</text>
+  <text x="934" y="518" fill="#94a3b8" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5">Auto-routed PyTorch ML &amp; Blender Cycles</text>
+  <text x="934" y="538" fill="#94a3b8" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5">Binaries -&gt; Drive · JSON Run Card -&gt; Hub</text>
+  <text x="934" y="566" fill="#FCA5A5" font-family="Cascadia Code, Consolas, monospace" font-size="11.5">colab_bridge.py ml|blender --log-to-hub</text>
+
+  <!-- Bottom strip -->
+  <rect x="44" y="632" width="1192" height="54" rx="14" fill="#0e172a" stroke="#1e2f4f" stroke-width="1.5"/>
+  <text x="640" y="664" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="600">
+    ToS-Safe by Design: Zero UI Scraping  ·  Strict ADC Isolation  ·  Pre-Write Secret Shield  ·  Never-Delete old/ Archiving  ·  91 / 91 Tests Passing
+  </text>
+</svg>

@@ -8,6 +8,13 @@ An Antigravity IDE plugin that unifies your entire **Google AI Pro & Gemini Full
 
 ## Ecosystem Architecture
 
+![Gemini Full-Stack Closed-Loop Ecosystem Topology](assets/ecosystem-loop.svg)
+
+<details>
+<summary>View Mermaid source diagram &amp; Lifecycle Hooks visual</summary>
+
+![Antigravity Lifecycle Hooks and Colab v1.2 Run Card](assets/hooks-runcard.svg)
+
 ```mermaid
 flowchart LR
     AGY["Antigravity IDE (Local Execution + Hooks)"]
@@ -33,6 +40,8 @@ flowchart LR
     GPU -->|"Heavy Binaries (ML-Hub)"| DRV
     GPU -->|"JSON Run Cards"| HUB
 ```
+
+</details>
 
 ### Core Design Pillars
 - **Plain Markdown Local Memory:** All synced plans live as plain Markdown under `~/.gemini/fullstack/handoffs/<slug>/` (plus optional per-repo `docs/` mirroring and optional Obsidian mode).

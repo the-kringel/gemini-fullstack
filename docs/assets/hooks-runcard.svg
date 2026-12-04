@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070b14"/>
+      <stop offset="100%" stop-color="#0d1629"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg2)"/>
+
+  <!-- Header -->
+  <text x="48" y="64" fill="#60A5FA" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="0.08em">ANTIGRAVITY LIFECYCLE PIPELINE + COLAB v1.2 RUN CARDS</text>
+  <text x="48" y="98" fill="#f8fafc" font-family="Segoe UI, system-ui, sans-serif" font-size="28" font-weight="800">5 Fail-Open Hooks (&lt;150ms) &amp; Standardized GPU Telemetry</text>
+
+  <!-- 5 Hook Cards Row -->
+  <g font-family="Segoe UI, system-ui, sans-serif">
+    <rect x="48" y="128" width="222" height="122" rx="16" fill="#101c34" stroke="#4285F4" stroke-width="2"/>
+    <text x="68" y="158" fill="#60A5FA" font-family="Cascadia Code, Consolas, monospace" font-size="13" font-weight="700">1. SessionStart</text>
+    <text x="68" y="184" fill="#f1f5f9" font-size="16" font-weight="700">Context Loader</text>
+    <text x="68" y="208" fill="#94a3b8" font-size="12.5">Injects active repo, pending</text>
+    <text x="68" y="226" fill="#94a3b8" font-size="12.5">plans &amp; quota pool status</text>
+
+    <rect x="288" y="128" width="222" height="122" rx="16" fill="#101c34" stroke="#FBBC05" stroke-width="2"/>
+    <text x="308" y="158" fill="#FCD34D" font-family="Cascadia Code, Consolas, monospace" font-size="13" font-weight="700">2. PreInvocation</text>
+    <text x="308" y="184" fill="#f1f5f9" font-size="16" font-weight="700">Quota &amp; GPU Router</text>
+    <text x="308" y="208" fill="#94a3b8" font-size="12.5">Fires once/turn to route ML,</text>
+    <text x="308" y="226" fill="#94a3b8" font-size="12.5">Blender, Notebook &amp; AI Studio</text>
+
+    <rect x="528" y="128" width="222" height="122" rx="16" fill="#101c34" stroke="#EA4335" stroke-width="2"/>
+    <text x="548" y="158" fill="#FCA5A5" font-family="Cascadia Code, Consolas, monospace" font-size="13" font-weight="700">3. PreToolUse</text>
+    <text x="548" y="184" fill="#f1f5f9" font-size="16" font-weight="700">Secret Shield</text>
+    <text x="548" y="208" fill="#94a3b8" font-size="12.5">Hard-denies API keys &amp; PATs</text>
+    <text x="548" y="226" fill="#94a3b8" font-size="12.5">before Hub/Handoff writes</text>
+
+    <rect x="768" y="128" width="222" height="122" rx="16" fill="#101c34" stroke="#34A853" stroke-width="2"/>
+    <text x="788" y="158" fill="#4ADE80" font-family="Cascadia Code, Consolas, monospace" font-size="13" font-weight="700">4. PostToolUse</text>
+    <text x="788" y="184" fill="#f1f5f9" font-size="16" font-weight="700">Run Card Capture</text>
+    <text x="788" y="208" fill="#94a3b8" font-size="12.5">Logs Colab GPU &amp; offload</text>
+    <text x="788" y="226" fill="#94a3b8" font-size="12.5">telemetry into JSONL ledger</text>
+
+    <rect x="1008" y="128" width="224" height="122" rx="16" fill="#101c34" stroke="#A78BFA" stroke-width="2"/>
+    <text x="1028" y="158" fill="#C4B5FD" font-family="Cascadia Code, Consolas, monospace" font-size="13" font-weight="700">5. Stop</text>
+    <text x="1028" y="184" fill="#f1f5f9" font-size="16" font-weight="700">Loop Checkpoint</text>
+    <text x="1028" y="208" fill="#94a3b8" font-size="12.5">advisory (default) &lt;-&gt; auto</text>
+    <text x="1028" y="226" fill="#94a3b8" font-size="12.5">toggle with loop protection</text>
+  </g>
+
+  <!-- Left Terminal: fullstack.py doctor -->
+  <rect x="48" y="284" width="580" height="390" rx="18" fill="#060a12" stroke="#223456" stroke-width="2"/>
+  <rect x="48" y="284" width="580" height="40" rx="18" fill="#0e172a"/>
+  <circle cx="76" cy="304" r="6" fill="#EA4335"/>
+  <circle cx="96" cy="304" r="6" fill="#FBBC05"/>
+  <circle cx="116" cy="304" r="6" fill="#34A853"/>
+  <text x="142" y="309" fill="#94a3b8" font-family="Cascadia Code, Consolas, monospace" font-size="13">python fullstack.py doctor</text>
+
+  <g font-family="Cascadia Code, Consolas, monospace" font-size="14">
+    <text x="74" y="362" fill="#93C5FD">$ fullstack.py doctor --json</text>
+    <rect x="74" y="384" width="528" height="38" rx="8" fill="#101b30"/>
+    <text x="90" y="408" fill="#f1f5f9">github_hub (1A-github)</text>
+    <text x="584" y="408" text-anchor="end" fill="#4ADE80" font-weight="700">READY · gh CLI</text>
+
+    <rect x="74" y="432" width="528" height="38" rx="8" fill="#101b30"/>
+    <text x="90" y="456" fill="#f1f5f9">gdrive / gdocs / gsheets</text>
+    <text x="584" y="456" text-anchor="end" fill="#4ADE80" font-weight="700">READY · Signed In</text>
+
+    <rect x="74" y="480" width="528" height="38" rx="8" fill="#101b30"/>
+    <text x="90" y="504" fill="#f1f5f9">colab_gpu_bridge v1.2</text>
+    <text x="584" y="504" text-anchor="end" fill="#4ADE80" font-weight="700">READY · ML + Blender</text>
+
+    <rect x="74" y="528" width="528" height="38" rx="8" fill="#101b30"/>
+    <text x="90" y="552" fill="#f1f5f9">aistudio_web (AI Pro)</text>
+    <text x="584" y="552" text-anchor="end" fill="#4ADE80" font-weight="700">READY · 0 API Key</text>
+
+    <rect x="74" y="576" width="528" height="38" rx="8" fill="#101b30"/>
+    <text x="90" y="600" fill="#f1f5f9">@google/gemini-cli</text>
+    <text x="584" y="600" text-anchor="end" fill="#FCD34D" font-weight="700">READY · ~1,500/day</text>
+
+    <text x="74" y="646" fill="#94a3b8" font-size="13">stop_hook_mode = "advisory"  (toggle: config --stop-mode auto)</text>
+  </g>
+
+  <!-- Right Terminal: Standardized Run Card JSON -->
+  <rect x="652" y="284" width="580" height="390" rx="18" fill="#060a12" stroke="#223456" stroke-width="2"/>
+  <rect x="652" y="284" width="580" height="40" rx="18" fill="#0e172a"/>
+  <text x="678" y="309" fill="#94a3b8" font-family="Cascadia Code, Consolas, monospace" font-size="13">projects/my-model/runs/20261204T104500Z-lora-r16.json</text>
+
+  <g font-family="Cascadia Code, Consolas, monospace" font-size="13.5">
+    <text x="678" y="360" fill="#94a3b8">{</text>
+    <text x="698" y="384" fill="#93C5FD">"version"<tspan fill="#cbd5e1">: </tspan><tspan fill="#FCD34D">1</tspan><tspan fill="#cbd5e1">,</tspan></text>
+    <text x="698" y="408" fill="#93C5FD">"project"<tspan fill="#cbd5e1">: </tspan><tspan fill="#4ADE80">"My Model"</tspan><tspan fill="#cbd5e1">,</tspan></text>
+    <text x="698" y="432" fill="#93C5FD">"run_id"<tspan fill="#cbd5e1">: </tspan><tspan fill="#4ADE80">"lora-r16"</tspan><tspan fill="#cbd5e1">,</tspan></text>
+    <text x="698" y="456" fill="#93C5FD">"kind"<tspan fill="#cbd5e1">: </tspan><tspan fill="#FCA5A5">"ml"</tspan><tspan fill="#cbd5e1">,</tspan></text>
+    <text x="698" y="480" fill="#93C5FD">"gpu"<tspan fill="#cbd5e1">: </tspan><tspan fill="#4ADE80">"NVIDIA L4, 23034 MiB"</tspan><tspan fill="#cbd5e1">,</tspan></text>
+    <text x="698" y="504" fill="#93C5FD">"elapsed_sec"<tspan fill="#cbd5e1">: </tspan><tspan fill="#FCD34D">184.2</tspan><tspan fill="#cbd5e1">,</tspan></text>
+    <text x="698" y="528" fill="#93C5FD">"metrics"<tspan fill="#cbd5e1">: { </tspan><tspan fill="#93C5FD">"eval_loss"</tspan><tspan fill="#cbd5e1">: </tspan><tspan fill="#FCD34D">0.384</tspan><tspan fill="#cbd5e1">, </tspan><tspan fill="#93C5FD">"accuracy"</tspan><tspan fill="#cbd5e1">: </tspan><tspan fill="#FCD34D">0.931</tspan><tspan fill="#cbd5e1"> },</tspan></text>
+    <text x="698" y="552" fill="#93C5FD">"artifacts"<tspan fill="#cbd5e1">: [</tspan><tspan fill="#4ADE80">"metrics.json"</tspan><tspan fill="#cbd5e1">, </tspan><tspan fill="#4ADE80">"checkpoint_best.pt"</tspan><tspan fill="#cbd5e1">],</tspan></text>
+    <text x="698" y="576" fill="#93C5FD">"drive_path"<tspan fill="#cbd5e1">: </tspan><tspan fill="#4ADE80">"/content/drive/MyDrive/ML-Hub/my-model"</tspan><tspan fill="#cbd5e1">,</tspan></text>
+    <text x="698" y="600" fill="#93C5FD">"notes"<tspan fill="#cbd5e1">: </tspan><tspan fill="#4ADE80">"2 epochs, rank 16, cosine LR"</tspan></text>
+    <text x="678" y="624" fill="#94a3b8">}</text>
+    <text x="678" y="654" fill="#6EE7B7" font-size="12.5">Auto-logged via colab_bridge.py ml --log-to-hub (&lt;=16 KiB, secret-free)</text>
+  </g>
+</svg>
