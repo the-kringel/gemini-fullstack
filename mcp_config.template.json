@@ -1,0 +1,30 @@
+{
+  "mcpServers": {
+    "gemini-fullstack-notebook": {
+      "command": "{{VENV_PYTHON}}",
+      "args": [
+        "{{PROXY_SCRIPT}}",
+        "--endpoint",
+        "https://notebook.googleapis.com/mcp"
+      ],
+      "env": {
+        "MCP_PROXY_ENDPOINT": "https://notebook.googleapis.com/mcp",
+        "MCP_PROXY_SCOPES": "https://www.googleapis.com/auth/cloud-platform",
+        "MCP_PROXY_GCP_PROJECT": "{{GCP_PROJECT}}"
+      }
+    },
+    "gemini-fullstack-colab": {
+      "command": "{{VENV_PYTHON}}",
+      "args": [
+        "{{PROXY_SCRIPT}}",
+        "--endpoint",
+        "https://colaboratory.googleapis.com/mcp"
+      ],
+      "env": {
+        "MCP_PROXY_ENDPOINT": "https://colaboratory.googleapis.com/mcp",
+        "MCP_PROXY_SCOPES": "https://www.googleapis.com/auth/cloud-platform",
+        "MCP_PROXY_GCP_PROJECT": "{{GCP_PROJECT}}"
+      }
+    }
+  }
+}

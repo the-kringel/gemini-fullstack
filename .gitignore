@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.env
+.env.*
+mcp_config.json
+*.egg-info/
+dist/
+build/
+.ecosystem.json

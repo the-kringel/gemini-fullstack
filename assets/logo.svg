@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <linearGradient id="badgeBg" x1="28" y1="28" x2="228" y2="228" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111C38"/>
+      <stop offset="55%" stop-color="#0B1224"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="badgeBorder" x1="28" y1="28" x2="228" y2="228" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4285F4"/>
+      <stop offset="35%" stop-color="#34A853"/>
+      <stop offset="70%" stop-color="#FBBC05"/>
+      <stop offset="100%" stop-color="#EA4335"/>
+    </linearGradient>
+    <linearGradient id="orbitGrad" x1="52" y1="52" x2="204" y2="204" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="50%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="starGrad" x1="94" y1="94" x2="162" y2="162" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#93C5FD"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded square badge with ~10.5% margin (27px padding on 256px canvas) -->
+  <rect x="27" y="27" width="202" height="202" rx="44" fill="url(#badgeBg)" stroke="url(#badgeBorder)" stroke-width="5"/>
+
+  <!-- Interconnected dual orbital rings -->
+  <ellipse cx="128" cy="128" rx="68" ry="34" transform="rotate(-35 128 128)" stroke="url(#orbitGrad)" stroke-width="4.5" stroke-opacity="0.9"/>
+  <ellipse cx="128" cy="128" rx="68" ry="34" transform="rotate(35 128 128)" stroke="url(#orbitGrad)" stroke-width="4.5" stroke-opacity="0.9"/>
+
+  <!-- Connecting hub spokes -->
+  <path d="M74 74 L182 182 M182 74 L74 182" stroke="#E2E8F0" stroke-width="2.5" stroke-opacity="0.28" stroke-linecap="round"/>
+
+  <!-- Outer ecosystem hub nodes (Google-inspired 4-color accents with crisp dark rings) -->
+  <!-- Top-Left: Antigravity / IDE (Blue) -->
+  <circle cx="74" cy="74" r="13.5" fill="#4285F4" stroke="#0B1224" stroke-width="4"/>
+  <circle cx="74" cy="74" r="4.5" fill="#EFF6FF"/>
+
+  <!-- Top-Right: Gemini Web / Notebook (Green) -->
+  <circle cx="182" cy="74" r="13.5" fill="#34A853" stroke="#0B1224" stroke-width="4"/>
+  <circle cx="182" cy="74" r="4.5" fill="#ECFDF5"/>
+
+  <!-- Bottom-Left: AI Studio / Gemini CLI (Amber) -->
+  <circle cx="74" cy="182" r="13.5" fill="#FBBC05" stroke="#0B1224" stroke-width="4"/>
+  <circle cx="74" cy="182" r="4.5" fill="#FFFBEB"/>
+
+  <!-- Bottom-Right: Colab GPU / Drive (Coral Red) -->
+  <circle cx="182" cy="182" r="13.5" fill="#EA4335" stroke="#0B1224" stroke-width="4"/>
+  <circle cx="182" cy="182" r="4.5" fill="#FEF2F2"/>
+
+  <!-- Central Gemini 4-point orchestrator star -->
+  <circle cx="128" cy="128" r="28" fill="#0B1224" fill-opacity="0.92" stroke="#60A5FA" stroke-opacity="0.45" stroke-width="2.5"/>
+  <path d="M128 96 C130 116 140 126 160 128 C140 130 130 140 128 160 C126 140 116 130 96 128 C116 126 126 116 128 96 Z" fill="url(#starGrad)"/>
+</svg>

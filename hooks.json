@@ -1,0 +1,57 @@
+{
+  "session-context-loader": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python hooks/session_start.py",
+        "timeout": 5
+      }
+    ]
+  },
+  "quota-and-gpu-router": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python hooks/pre_invocation_router.py",
+        "timeout": 5
+      }
+    ]
+  },
+  "secret-and-hygiene-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file|run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python hooks/pre_tool_guard.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "gpu-runcard-capture": {
+    "PostToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python hooks/post_tool_runcard.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "closed-loop-checkpoint": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python hooks/stop_checkpoint.py",
+        "timeout": 5
+      }
+    ]
+  }
+}

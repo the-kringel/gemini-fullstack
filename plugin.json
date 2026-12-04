@@ -1,0 +1,12 @@
+{
+  "name": "gemini-fullstack",
+  "displayName": "Gemini Full-Stack Orchestrator",
+  "version": "1.0.0",
+  "description": "Orchestrate work across Antigravity, Gemini Web App, AI Studio, Gemini CLI, Gemini Notebook, Google Colab GPU, GitHub Hub, and Google Drive with zero-secret handoffs and quota-aware routing.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Check my Gemini full-stack ecosystem health and register this repository with my private GitHub Hub",
+    "Pull my latest approved plans from the Hub and push an updated project snapshot",
+    "Route or offload a heavy analysis, research, or GPU task across AI Studio, Gemini CLI, Notebook, or Colab GPU"
+  ]
+}
