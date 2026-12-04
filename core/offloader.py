@@ -895,36 +895,56 @@ def offload_task(
         }
 
     # 4. Execute selected provider
+    fallback_note: str | None = None
     if selected_provider == "gemini-cli":
-        cli_res = _run_gemini_cli(combined_prompt, model=model)
-        if out_path is not None:
-            dest = Path(out_path).expanduser()
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_text(cli_res["response"], encoding="utf-8")
-        quota = record_quota_event(
-            "gemini_cli",
-            f"offload:{task_type}",
-            {
-                "project": project,
+        try:
+            cli_res = _run_gemini_cli(combined_prompt, model=model)
+        except RuntimeError as exc:
+            err_lower = str(exc).lower()
+            if provider == "auto" and (
+                "no longer supported" in err_lower or "migrate to the antigravity" in err_lower
+            ):
+                fallback_note = (
+                    "gemini-cli individual Google-account auth was migrated to Antigravity; "
+                    "auto-fell back to the next ready pool."
+                )
+                if pools["aistudio_api"]["ready"] and pools["aistudio_api"]["under_cap"]:
+                    selected_provider = "aistudio-api"
+                    selection_reason = fallback_note
+                else:
+                    selected_provider = "aistudio-web"
+                    selection_reason = fallback_note
+            else:
+                raise
+        else:
+            if out_path is not None:
+                dest = Path(out_path).expanduser()
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_text(cli_res["response"], encoding="utf-8")
+            quota = record_quota_event(
+                "gemini_cli",
+                f"offload:{task_type}",
+                {
+                    "project": project,
+                    "model": model,
+                    "chars": len(cli_res["response"]),
+                },
+                home=fullstack_home,
+            )
+            return {
+                "status": "ok",
+                "dry_run": False,
+                "requested_provider": provider,
+                "provider": "gemini-cli",
+                "selection_reason": selection_reason,
+                "task_type": task_type,
                 "model": model,
-                "chars": len(cli_res["response"]),
-            },
-            home=fullstack_home,
-        )
-        return {
-            "status": "ok",
-            "dry_run": False,
-            "requested_provider": provider,
-            "provider": "gemini-cli",
-            "selection_reason": selection_reason,
-            "task_type": task_type,
-            "model": model,
-            "project": project,
-            "response": cli_res["response"],
-            "raw": cli_res["raw"],
-            "out_path": str(Path(out_path).expanduser()) if out_path else None,
-            "quota": quota,
-        }
+                "project": project,
+                "response": cli_res["response"],
+                "raw": cli_res["raw"],
+                "out_path": str(Path(out_path).expanduser()) if out_path else None,
+                "quota": quota,
+            }
 
     if selected_provider == "aistudio-api":
         api_model = resolved_model or DEFAULT_AISTUDIO_API_MODEL
