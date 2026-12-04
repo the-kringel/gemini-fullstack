@@ -487,14 +487,20 @@ def _cmd_pull(args: argparse.Namespace) -> int:
 def _cmd_push_snapshot(args: argparse.Namespace) -> int:
     settings = load_settings()
     cwd_path = Path(args.cwd).expanduser().resolve()
-    active_proj = find_project_for_path(cwd_path)
-
-    project_name = args.project or (active_proj["project"] if active_proj else cwd_path.name)
-    slug = (
-        slugify(args.slug, field_name="slug")
-        if args.slug
-        else (active_proj["slug"] if active_proj else slugify(project_name, field_name="project"))
-    )
+    if args.project:
+        explicit_slug = slugify(args.slug or args.project, field_name="project")
+        reg_projects = load_registry().get("projects", {})
+        active_proj = reg_projects.get(explicit_slug)
+        project_name = args.project
+        slug = explicit_slug
+    else:
+        active_proj = find_project_for_path(cwd_path)
+        project_name = active_proj["project"] if active_proj else cwd_path.name
+        slug = (
+            slugify(args.slug, field_name="slug")
+            if args.slug
+            else (active_proj["slug"] if active_proj else slugify(project_name, field_name="project"))
+        )
     tag = args.tag or (active_proj.get("tag") if active_proj else None) or "-"
     hub_repo = _resolve_hub_repo(args.hub_repo, active_proj, settings)
     if not hub_repo:
