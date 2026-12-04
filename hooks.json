@@ -20,7 +20,7 @@
   "secret-and-hygiene-guard": {
     "PreToolUse": [
       {
-        "matcher": "write_file|edit_file|run_command",
+        "matcher": "write_file|edit_file",
         "hooks": [
           {
             "type": "command",

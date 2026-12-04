@@ -1,5 +1,7 @@
 # Gemini Full-Stack Orchestrator (`gemini-fullstack`)
 
+> **Interactive Showcase & Operator Guide:** Open [`docs/index.html`](docs/index.html) locally or enable GitHub Pages (included [`.github/workflows/pages.yml`](.github/workflows/pages.yml) deploys `docs/` automatically on push to `main`).
+
 An Antigravity IDE plugin that unifies your entire **Google AI Pro & Gemini Full-Stack** workflow — **Antigravity IDE**, **Gemini Web App**, **Google AI Studio**, **`@google/gemini-cli`**, **Gemini Notebook**, **Google Colab GPU (`colab-gpu-bridge` v1.2)**, **Private GitHub Hub**, and **Google Drive / Docs** — with zero-secret Markdown handoffs, quota-pool offloading, and pure-stdlib Python tooling.
 
 ---

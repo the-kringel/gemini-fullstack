@@ -1,0 +1,2428 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch {}
+  </script>
+  <title>gemini-fullstack — Closed-Loop Google AI Pro Orchestrator for Antigravity</title>
+  <meta name="description" content="Antigravity IDE plugin unifying Gemini Web App, Google AI Studio, @google/gemini-cli, Gemini Notebook, Google Colab GPU (colab-gpu-bridge v1.2), Private GitHub Hub, and Google Drive/Docs/Sheets into one zero-secret closed loop.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg: light-dark(#f6f8fc, #080c14);
+      --bg-subtle: light-dark(#eef2f9, #0e1524);
+      --surface: light-dark(#ffffff, #111a2c);
+      --surface-elevated: light-dark(#ffffff, #162238);
+      --surface-code: light-dark(#0f172a, #060a12);
+      --text: light-dark(#0f172a, #e8eef9);
+      --text-muted: light-dark(#475569, #94a3b8);
+      --text-code: #e2e8f0;
+      --border: light-dark(#dbe3f0, #1f2e4a);
+      --border-strong: light-dark(#bfd0ea, #2f4369);
+
+      --blue: light-dark(#1a56db, #60a5fa);
+      --blue-bg: light-dark(#e8f0fe, rgba(66, 133, 244, 0.16));
+      --green: light-dark(#137333, #4ade80);
+      --green-bg: light-dark(#e6f4ea, rgba(52, 168, 83, 0.16));
+      --amber: light-dark(#b06000, #fbbf24);
+      --amber-bg: light-dark(#fef7e0, rgba(251, 188, 5, 0.16));
+      --red: light-dark(#c5221f, #f87171);
+      --red-bg: light-dark(#fce8e6, rgba(234, 67, 53, 0.16));
+      --violet: light-dark(#6d28d9, #c084fc);
+      --violet-bg: light-dark(#f3e8ff, rgba(168, 85, 247, 0.16));
+
+      --shadow-sm: light-dark(0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(0, 0, 0, 0.45));
+      --shadow-md: light-dark(0 12px 30px -12px rgba(15, 23, 42, 0.14), 0 18px 40px -14px rgba(0, 0, 0, 0.65));
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --max-w: 1180px;
+
+      --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "Cascadia Code", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      &:has(> head > meta[name="color-scheme"][content="dark"]) {
+        color-scheme: dark;
+      }
+      &:has(> head > meta[name="color-scheme"][content="light"]) {
+        color-scheme: light;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(60rem 36rem at 12% -8%, light-dark(rgba(66, 133, 244, 0.12), rgba(66, 133, 244, 0.16)), transparent 65%),
+        radial-gradient(50rem 32rem at 92% 4%, light-dark(rgba(52, 168, 83, 0.09), rgba(52, 168, 83, 0.11)), transparent 60%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: fixed;
+      inset-block-start: -100%;
+      inset-inline-start: 1rem;
+      z-index: 200;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-sm);
+      background: var(--blue);
+      color: #ffffff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      inset-block-start: 1rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      max-inline-size: var(--max-w);
+      margin-inline: auto;
+      padding-inline: clamp(1rem, 3vw, 2rem);
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: light-dark(rgba(246, 248, 252, 0.85), rgba(8, 12, 20, 0.84));
+      border-block-end: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-block-size: 4rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand img {
+      inline-size: 2rem;
+      block-size: 2rem;
+      border-radius: 7px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.45rem 0.7rem;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      transition: color 0.15s, background-color 0.15s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: var(--bg-subtle);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    /* Two-state Dark Mode Toggle (modern-web-guidance dark-mode-toggle) */
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-block-size: 2.35rem;
+      min-inline-size: 2.35rem;
+      padding: 0.4rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-subtle);
+    }
+
+    .theme-toggle .icon-to-light { display: none; }
+    .theme-toggle .icon-to-dark { display: inline-flex; align-items: center; gap: 0.35rem; }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .icon-to-light {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .icon-to-dark {
+        display: none;
+      }
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .icon-to-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .icon-to-dark {
+      display: none;
+    }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) .theme-toggle .icon-to-light {
+      display: none;
+    }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) .theme-toggle .icon-to-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    @media (max-width: 780px) {
+      .nav-links { display: none; }
+      .theme-label { display: none; }
+    }
+
+    /* Hero */
+    .hero {
+      padding-block: clamp(2.8rem, 6vw, 4.75rem) clamp(2.2rem, 5vw, 3.5rem);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      gap: clamp(1.75rem, 4vw, 3rem);
+      align-items: center;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.32rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--blue);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      margin-block-end: 1.1rem;
+    }
+
+    .kicker-dot {
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+    }
+
+    .gradient-word {
+      background: linear-gradient(120deg, var(--blue), var(--green) 58%, var(--amber));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-lead {
+      margin: 0 0 1.65rem;
+      font-size: clamp(1.02rem, 1.5vw, 1.15rem);
+      color: var(--text-muted);
+      max-inline-size: 62ch;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-block-end: 1.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-block-size: 2.75rem;
+      padding: 0.65rem 1.2rem;
+      border-radius: var(--radius-sm);
+      font: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .btn { transition: transform 0.15s, background-color 0.15s, border-color 0.15s; }
+      .btn:hover { transform: translateY(-1px); }
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: light-dark(#1446b8, #3b82f6);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 600px) {
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .kpi-card {
+      padding: 0.85rem 0.95rem;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .kpi-label {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      margin-block-start: 0.15rem;
+    }
+
+    /* Hero Telemetry Card */
+    .doctor-card {
+      background: var(--surface-code);
+      color: var(--text-code);
+      border-radius: var(--radius-lg);
+      border: 1px solid light-dark(#1e293b, #263656);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .doctor-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      background: rgba(255, 255, 255, 0.04);
+      border-block-end: 1px solid rgba(148, 163, 184, 0.16);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    .chrome-dots {
+      display: flex;
+      gap: 0.4rem;
+    }
+    .chrome-dots span {
+      inline-size: 0.62rem;
+      block-size: 0.62rem;
+      border-radius: 50%;
+    }
+    .dot-r { background: #ea4335; }
+    .dot-y { background: #fbbc05; }
+    .dot-g { background: #34a853; }
+
+    .doctor-body {
+      padding: 1.1rem 1.15rem 1.2rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+
+    .doc-cmd {
+      color: #93c5fd;
+      margin-block-end: 0.85rem;
+      word-break: break-word;
+    }
+
+    .pool-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.42rem 0.6rem;
+      border-radius: 7px;
+      margin-block-end: 0.35rem;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .pool-name {
+      color: #f1f5f9;
+      font-weight: 600;
+    }
+
+    .pool-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pill-ready { background: rgba(52, 168, 83, 0.2); color: #4ade80; }
+    .pill-opt { background: rgba(96, 165, 250, 0.2); color: #93c5fd; }
+    .pill-tier2 { background: rgba(251, 188, 5, 0.18); color: #fcd34d; }
+
+    /* Sections */
+    section.section {
+      padding-block: clamp(2.5rem, 5vw, 4rem);
+      border-block-start: 1px solid var(--border);
+    }
+
+    .section-head {
+      margin-block-end: 1.85rem;
+      max-inline-size: 70ch;
+    }
+
+    .section-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+      margin-block-end: 0.4rem;
+    }
+
+    h2 {
+      margin: 0 0 0.55rem;
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--text-muted);
+    }
+
+    /* Interactive Ecosystem Explorer */
+    .eco-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .eco-layout { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .eco-layout > *,
+    .router-result > *,
+    .hook-detail-grid > *,
+    .split-grid > *,
+    .tab-panels > [role="tabpanel"],
+    .panel-inner,
+    .step-list > li {
+      min-inline-size: 0;
+    }
+
+    .eco-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .eco-tier-box {
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .eco-tier-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-block-end: 0.65rem;
+    }
+
+    .node-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .eco-node {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+      text-align: left;
+      padding: 0.8rem 0.9rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .eco-node:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-elevated);
+    }
+
+    .eco-node[aria-pressed="true"] {
+      border-color: var(--blue);
+      background: var(--blue-bg);
+    }
+
+    .node-title {
+      font-weight: 700;
+      font-size: 0.93rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .node-dot {
+      inline-size: 0.55rem;
+      block-size: 0.55rem;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .node-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .inspector-card {
+      padding: 1.35rem;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      inset-block-start: 5rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.22rem 0.62rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .badge-blue { background: var(--blue-bg); color: var(--blue); }
+    .badge-green { background: var(--green-bg); color: var(--green); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); }
+    .badge-red { background: var(--red-bg); color: var(--red); }
+    .badge-violet { background: var(--violet-bg); color: var(--violet); }
+
+    .inspector-card h3 {
+      margin: 0.65rem 0 0.4rem;
+      font-size: 1.25rem;
+      line-height: 1.25;
+    }
+
+    .inspector-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin-block: 1rem;
+    }
+
+    .meta-box {
+      padding: 0.65rem 0.75rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .meta-k {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .meta-v {
+      font-size: 0.87rem;
+      font-weight: 600;
+      margin-block-start: 0.15rem;
+    }
+
+    .inspector-list {
+      margin: 0.6rem 0 1rem;
+      padding-inline-start: 1.15rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .inspector-list li { margin-block-end: 0.3rem; }
+
+    /* Code blocks + Copy Button */
+    .code-wrap {
+      position: relative;
+      max-inline-size: 100%;
+      min-inline-size: 0;
+      border-radius: var(--radius-sm);
+      background: var(--surface-code);
+      color: var(--text-code);
+      border: 1px solid light-dark(#1e293b, #233352);
+      overflow: hidden;
+      margin-block: 0.75rem;
+    }
+
+    .code-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.4rem 0.75rem;
+      background: rgba(255, 255, 255, 0.04);
+      border-block-end: 1px solid rgba(148, 163, 184, 0.14);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #94a3b8;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.24rem 0.58rem;
+      border-radius: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .copy-btn:hover {
+      background: rgba(96, 165, 250, 0.2);
+      border-color: #60a5fa;
+    }
+
+    .code-wrap pre {
+      margin: 0;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--text-code);
+    }
+
+    code.inline {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      padding: 0.12rem 0.38rem;
+      border-radius: 5px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    /* Interactive Quota Router Simulator */
+    .router-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-block-end: 1.25rem;
+    }
+
+    .scenario-btn {
+      padding: 0.58rem 0.95rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .scenario-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-subtle);
+    }
+
+    .scenario-btn[aria-pressed="true"] {
+      border-color: var(--blue);
+      background: var(--blue-bg);
+      color: var(--blue);
+    }
+
+    .router-result {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 1.25rem;
+      padding: 1.35rem;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (max-width: 820px) {
+      .router-result { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* Hooks Pipeline */
+    .hooks-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin-block-end: 1.2rem;
+    }
+
+    @media (max-width: 880px) {
+      .hooks-strip { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+    }
+
+    .hook-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      text-align: left;
+      padding: 0.9rem;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .hook-stage:hover { border-color: var(--border-strong); }
+    .hook-stage[aria-pressed="true"] {
+      border-color: var(--blue);
+      background: var(--blue-bg);
+    }
+
+    .hook-event {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .hook-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .hook-brief {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .hook-detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1.25rem;
+      padding: 1.35rem;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 820px) {
+      .hook-detail-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .stop-mode-bar {
+      margin-block-start: 1rem;
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .seg-control {
+      display: inline-flex;
+      padding: 0.22rem;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      gap: 0.22rem;
+    }
+
+    .seg-btn {
+      padding: 0.42rem 0.85rem;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-muted);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    /* Colab v1.2 Showcase */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .split-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .card {
+      padding: 1.35rem;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.15rem;
+    }
+
+    .route-list {
+      list-style: none;
+      margin: 0.9rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .route-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.65rem 0.8rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    /* Accessible Tabs (modern-web-guidance tabs) */
+    .tabs-shell {
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .tablist {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: inline proximity;
+      border-block-end: 1px solid var(--border);
+      background: var(--bg-subtle);
+      padding-inline: 0.5rem;
+      gap: 0.25rem;
+      scrollbar-width: none;
+    }
+    .tablist::-webkit-scrollbar { display: none; }
+
+    .tablist [role="tab"] {
+      position: relative;
+      flex: none;
+      scroll-snap-align: start;
+      padding: 0.9rem 1.15rem;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tablist [role="tab"]:hover {
+      color: var(--text);
+    }
+
+    .tablist [role="tab"][aria-selected="true"] {
+      color: var(--blue);
+    }
+
+    /* WCAG 1.4.1 / Forced Colors safe border indicator (no layout shift) */
+    .tablist [role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--blue);
+    }
+
+    .tab-panels {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tab-panels > [role="tabpanel"] {
+      grid-area: 1 / 1;
+    }
+
+    .panel-inner {
+      padding: 1.4rem;
+    }
+
+    .step-list {
+      margin: 0;
+      padding-inline-start: 1.25rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    .step-list li::marker {
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    /* Responsive CLI Table (modern-web-guidance responsive-table) */
+    .table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-block-end: 0.9rem;
+    }
+
+    .filter-input {
+      inline-size: min(100%, 22rem);
+      padding: 0.6rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.92rem;
+    }
+
+    .table-count {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(560px, 75vh);
+      container-type: inline-size;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cli-table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: left;
+      font-size: 0.9rem;
+      --label-2: "Tier / Pool";
+      --label-3: "What It Does";
+      --label-4: "Example";
+    }
+
+    .cli-table caption {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      border-block-end: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+
+    .cli-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: var(--bg-subtle);
+    }
+
+    .cli-table th, .cli-table td {
+      padding: 0.8rem 1rem;
+      border-block-end: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .cli-table thead th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .cli-table tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--blue);
+      white-space: nowrap;
+    }
+
+    .cli-table tbody tr:last-child th,
+    .cli-table tbody tr:last-child td {
+      border-block-end: 0;
+    }
+
+    @container (width < 680px) {
+      .cli-table, .cli-table caption, .cli-table thead, .cli-table tbody, .cli-table tr, .cli-table th, .cli-table td {
+        display: block;
+      }
+      .cli-table caption {
+        inline-size: 100%;
+      }
+      .cli-table thead {
+        display: none;
+      }
+      .cli-table tbody {
+        padding: 0.75rem;
+      }
+      .cli-table tbody tr {
+        margin-block-end: 0.9rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        background: var(--surface);
+      }
+      .cli-table tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        background: var(--bg-subtle);
+        border-block-end: 1px solid var(--border);
+      }
+      .cli-table td {
+        border-block-end: 1px solid var(--border);
+      }
+      .cli-table td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 700; color: var(--text-muted); }
+      .cli-table td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 700; color: var(--text-muted); }
+      .cli-table td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 700; color: var(--text-muted); }
+    }
+
+    /* Security Guardrails Grid */
+    .guardrails-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.9rem;
+      margin-block-end: 2.2rem;
+    }
+
+    .guard-card {
+      padding: 1.1rem;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .guard-card h3 {
+      margin: 0.5rem 0 0.35rem;
+      font-size: 0.98rem;
+    }
+
+    .guard-card p {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    /* Accordion (modern-web-guidance accordion) */
+    .faq-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-block-end: 1rem;
+    }
+
+    .accordion-toggle-all {
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .accordion-toggle-all[aria-expanded="true"] .label-expand,
+    .accordion-toggle-all[aria-expanded="false"] .label-collapse {
+      display: none;
+    }
+
+    .accordion {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .accordion details {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .accordion summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 1rem 1.15rem;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+    }
+
+    .accordion summary::-webkit-details-marker { display: none; }
+
+    .accordion summary:hover {
+      background: var(--bg-subtle);
+    }
+
+    .accordion summary::before {
+      content: "";
+      inline-size: 1rem;
+      block-size: 1rem;
+      flex-shrink: 0;
+      background-color: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z'/%3E%3C/svg%3E") no-repeat center / contain;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z'/%3E%3C/svg%3E") no-repeat center / contain;
+      rotate: -90deg;
+    }
+
+    .accordion details[open] > summary::before {
+      rotate: 0deg;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .accordion summary::before {
+        transition: rotate 0.2s ease;
+      }
+      .accordion details::details-content {
+        transition: block-size 0.26s ease, content-visibility 0.26s ease allow-discrete;
+      }
+    }
+
+    .accordion details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+
+    .accordion details:not([open])::details-content {
+      block-size: 0;
+    }
+
+    .faq-answer {
+      padding: 0 1.15rem 1.05rem 2.8rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-block-start: 1px solid var(--border);
+      padding-block: 2rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    .footer-links a:hover {
+      color: var(--blue);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">
+        <img src="assets/logo.svg" alt="" width="32" height="32">
+        <span>gemini-fullstack</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary sections">
+        <a href="#architecture">Architecture</a>
+        <a href="#router">Quota Router</a>
+        <a href="#hooks">Lifecycle Hooks</a>
+        <a href="#colab">Colab GPU v1.2</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="#cli">CLI</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">
+          <span class="icon-to-dark">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span class="theme-label">Dark</span>
+          </span>
+          <span class="icon-to-light">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <span class="theme-label">Light</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            Antigravity Plugin v1.0 &middot; Colab GPU Bridge v1.2 &middot; Pure Stdlib Python
+          </div>
+          <h1>One <span class="gradient-word">Closed Loop</span> Across Your Entire Google AI Pro Stack.</h1>
+          <p class="hero-lead">
+            Make <strong>Antigravity</strong> your local orchestrator with fast lifecycle hooks that route work across
+            <strong>Gemini Web App</strong>, <strong>Google AI Studio</strong>, <strong>@google/gemini-cli</strong>,
+            <strong>Gemini Notebook</strong>, and <strong>Google Colab GPUs</strong> — unified by a private
+            <strong>GitHub Hub</strong> and <strong>Google Drive / Docs / Sheets</strong>, with zero UI scraping and zero leaked secrets.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#quickstart">3-Tier Quick Start</a>
+            <a class="btn btn-secondary" href="#router">Try Quota Router</a>
+            <a class="btn btn-secondary" href="#architecture">Explore Architecture</a>
+          </div>
+          <div class="kpi-strip" aria-label="Key capabilities">
+            <div class="kpi-card">
+              <div class="kpi-val">6</div>
+              <div class="kpi-label">Separate Quota Pools</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-val">5 Hooks</div>
+              <div class="kpi-label">&lt;150ms Fail-Open</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-val">91 / 91</div>
+              <div class="kpi-label">Passing Unit Tests</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-val">0 Deps</div>
+              <div class="kpi-label">Python 3.10–3.14 Native</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="doctor-card" aria-label="Sample fullstack doctor telemetry">
+          <div class="doctor-chrome">
+            <div class="chrome-dots" aria-hidden="true">
+              <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+            </div>
+            <span>fullstack.py doctor</span>
+          </div>
+          <div class="doctor-body">
+            <div class="doc-cmd">$ python fullstack.py doctor</div>
+            <div class="pool-row">
+              <span class="pool-name">1. Private GitHub Hub (1A)</span>
+              <span class="pool-pill pill-ready">READY &middot; gh CLI</span>
+            </div>
+            <div class="pool-row">
+              <span class="pool-name">2. Drive / Docs / Sheets (1B)</span>
+              <span class="pool-pill pill-ready">READY &middot; Plugins</span>
+            </div>
+            <div class="pool-row">
+              <span class="pool-name">3. Colab GPU Bridge v1.2</span>
+              <span class="pool-pill pill-ready">READY &middot; ML + 3D</span>
+            </div>
+            <div class="pool-row">
+              <span class="pool-name">4. AI Studio Web (AI Pro)</span>
+              <span class="pool-pill pill-ready">READY &middot; 0 API Key</span>
+            </div>
+            <div class="pool-row">
+              <span class="pool-name">5. @google/gemini-cli</span>
+              <span class="pool-pill pill-opt">TIER 1 &middot; ~1.5k/day</span>
+            </div>
+            <div class="pool-row">
+              <span class="pool-name">6. Notebook &amp; Colab MCP</span>
+              <span class="pool-pill pill-tier2">TIER 2 &middot; GCP ADC</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE ARCHITECTURE EXPLORER -->
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Interactive System Topology</div>
+          <h2>Closed-Loop Ecosystem Explorer</h2>
+          <p class="section-desc">
+            Every surface owns one clear job so source repos stay spotless, large binaries never bloat Git, and plans never get trapped in browser chat scrollback. Select any node to inspect its quota pool, protocol, and CLI command.
+          </p>
+        </div>
+
+        <div class="eco-layout">
+          <div class="eco-groups">
+            <div class="eco-tier-box">
+              <div class="eco-tier-label">Orchestrator &amp; Local Memory</div>
+              <div class="node-grid">
+                <button type="button" class="eco-node" data-node="antigravity" aria-pressed="true">
+                  <span class="node-title"><span class="node-dot" style="background:var(--blue)"></span>Antigravity IDE</span>
+                  <span class="node-sub">Orchestrator, multi-file edits, tests, hooks &amp; plain Markdown store</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="eco-tier-box">
+              <div class="eco-tier-label">Shared Data &amp; Control Plane (GitHub + Google Workspace)</div>
+              <div class="node-grid">
+                <button type="button" class="eco-node" data-node="github-hub" aria-pressed="false">
+                  <span class="node-title"><span class="node-dot" style="background:var(--violet)"></span>Private GitHub Hub</span>
+                  <span class="node-sub">1A-github: INDEX, 1-page snapshots, inbox plans &amp; JSON Run Cards</span>
+                </button>
+                <button type="button" class="eco-node" data-node="drive-suite" aria-pressed="false">
+                  <span class="node-title"><span class="node-dot" style="background:var(--green)"></span>Drive / Docs / Sheets</span>
+                  <span class="node-sub">ML-Hub binaries, 1B AGY-Handoff fallback &amp; Run Card ledgers</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="eco-tier-box">
+              <div class="eco-tier-label">Outsourced Google Quota Pools</div>
+              <div class="node-grid">
+                <button type="button" class="eco-node" data-node="gemini-web" aria-pressed="false">
+                  <span class="node-title"><span class="node-dot" style="background:var(--blue)"></span>Gemini Web App</span>
+                  <span class="node-sub">fullstack-planner skill for architecture &amp; mobile planning</span>
+                </button>
+                <button type="button" class="eco-node" data-node="ai-studio" aria-pressed="false">
+                  <span class="node-title"><span class="node-dot" style="background:var(--amber)"></span>Google AI Studio</span>
+                  <span class="node-sub">Web AI Pro (1M+ context, Build, media) + optional API tier</span>
+                </button>
+                <button type="button" class="eco-node" data-node="gemini-cli" aria-pressed="false">
+                  <span class="node-title"><span class="node-dot" style="background:var(--amber)"></span>@google/gemini-cli</span>
+                  <span class="node-sub">Separate ~1,000–1,500 req/day headless terminal quota</span>
+                </button>
+                <button type="button" class="eco-node" data-node="notebook" aria-pressed="false">
+                  <span class="node-title"><span class="node-dot" style="background:var(--green)"></span>Gemini Notebook</span>
+                  <span class="node-sub">Source-grounded RAG research &amp; Audio Overviews detour</span>
+                </button>
+                <button type="button" class="eco-node" data-node="colab-gpu" aria-pressed="false">
+                  <span class="node-title"><span class="node-dot" style="background:var(--red)"></span>Google Colab GPU</span>
+                  <span class="node-sub">colab-gpu-bridge v1.2 for PyTorch ML &amp; Blender 3D Cycles</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <article class="inspector-card" id="eco-inspector" aria-live="polite">
+            <span class="badge badge-blue" id="insp-badge">Core Orchestrator</span>
+            <h3 id="insp-title">Antigravity IDE + Lifecycle Hooks</h3>
+            <p id="insp-summary" class="section-desc">
+              Local builder and control loop. Runs 5 fail-open lifecycle hooks (&lt;150ms), manages plain Markdown handoffs in ~/.gemini/fullstack/handoffs/, and routes heavy or bulk tasks to separate Google quota pools.
+            </p>
+            <div class="inspector-meta">
+              <div class="meta-box">
+                <div class="meta-k">Quota Pool</div>
+                <div class="meta-v" id="insp-quota">Antigravity Pro / Ultra</div>
+              </div>
+              <div class="meta-box">
+                <div class="meta-k">Integration</div>
+                <div class="meta-v" id="insp-bridge">Native Plugin + Hooks</div>
+              </div>
+            </div>
+            <ul class="inspector-list" id="insp-bullets">
+              <li>Zero-touch source repos: plans stay in ~/.gemini/fullstack/handoffs/&lt;slug&gt;/</li>
+              <li>Auto-routes ML/Blender GPU jobs to colab-gpu-bridge v1.2</li>
+              <li>Secret-scans every snapshot, plan, offload packet, and Run Card</li>
+            </ul>
+            <div class="code-wrap">
+              <div class="code-bar">
+                <span>Command</span>
+                <button type="button" class="copy-btn" data-copy-target="insp-cmd">Copy</button>
+              </div>
+              <pre><code id="insp-cmd">python fullstack.py register --project "My App" --repo "."</code></pre>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE QUOTA ROUTER SIMULATOR -->
+    <section class="section" id="router">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Smart Quota Preservation</div>
+          <h2>Interactive Task &amp; Quota Router</h2>
+          <p class="section-desc">
+            Select a real workload below to see how <code class="inline">PreInvocation</code> hooks and <code class="inline">rules/AGENTS.md</code> automatically pick the optimal Google AI Pro quota pool while keeping Antigravity focused on high-leverage coding.
+          </p>
+        </div>
+
+        <div class="router-pills" role="group" aria-label="Sample developer tasks">
+          <button type="button" class="scenario-btn" data-scenario="gpu-ml" aria-pressed="true">Fine-tune PyTorch LoRA / Train ML</button>
+          <button type="button" class="scenario-btn" data-scenario="blender-3d" aria-pressed="false">Render 1080p Blender Cycles 3D</button>
+          <button type="button" class="scenario-btn" data-scenario="aistudio-web" aria-pressed="false">Analyze 400-page PDF / AI Studio Build</button>
+          <button type="button" class="scenario-btn" data-scenario="gemini-cli" aria-pressed="false">Bulk Log Triage / PR Second Opinion</button>
+          <button type="button" class="scenario-btn" data-scenario="notebook-detour" aria-pressed="false">Mid-Build Architecture Research Detour</button>
+          <button type="button" class="scenario-btn" data-scenario="web-plan" aria-pressed="false">Draft Phase-2 Plan in Gemini Web App</button>
+        </div>
+
+        <div class="router-result" id="router-result" aria-live="polite">
+          <div>
+            <span class="badge badge-red" id="rt-badge">Google Colab GPU (T4 / L4 / A100)</span>
+            <h3 id="rt-title" style="margin:0.6rem 0 0.4rem;">Offload CUDA ML Training via colab-gpu-bridge v1.2</h3>
+            <p id="rt-why" class="section-desc" style="margin-block-end:0.9rem;">
+              The PreInvocation hook detects ML/PyTorch/LoRA intent and triggers the modular colab-gpu-bridge plugin. Heavy checkpoints persist to Google Drive ML-Hub while a &lt;=16 KiB JSON Run Card logs back to your private GitHub Hub.
+            </p>
+            <div class="inspector-meta" style="margin-block:0;">
+              <div class="meta-box">
+                <div class="meta-k">Hook / Skill Fired</div>
+                <div class="meta-v" id="rt-hook">PreInvocation &rarr; colab-gpu-bridge</div>
+              </div>
+              <div class="meta-box">
+                <div class="meta-k">Loop Return Artifact</div>
+                <div class="meta-v" id="rt-artifact">runcard.json &rarr; GitHub Hub + Drive</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="code-wrap" style="margin-block:0;">
+              <div class="code-bar">
+                <span id="rt-lang">PowerShell &middot; Copyable Command</span>
+                <button type="button" class="copy-btn" data-copy-target="rt-cmd">Copy</button>
+              </div>
+              <pre><code id="rt-cmd">python "$HOME\.gemini\config\plugins\colab-gpu-bridge\skills\colab-gpu-bridge\scripts\colab_bridge.py" ml `
+  --script train_lora.py `
+  --project my-project `
+  --run-id lora-r16 `
+  --save-to-drive my-project `
+  --log-to-hub</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIFECYCLE HOOKS PIPELINE -->
+    <section class="section" id="hooks">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Native Antigravity Automation</div>
+          <h2>5 Fail-Open Lifecycle Hooks (<code class="inline">hooks.json</code>)</h2>
+          <p class="section-desc">
+            Pure-stdlib Python scripts running locally in under 150ms with zero blocking network calls. Click any stage to inspect its exact camelCase contract and safety guarantees.
+          </p>
+        </div>
+
+        <div class="hooks-strip" role="group" aria-label="Lifecycle hook stages">
+          <button type="button" class="hook-stage" data-hook="session" aria-pressed="true">
+            <span class="hook-event">SessionStart</span>
+            <span class="hook-name">session-context-loader</span>
+            <span class="hook-brief">Loads project, pending plans &amp; pool status</span>
+          </button>
+          <button type="button" class="hook-stage" data-hook="preinv" aria-pressed="false">
+            <span class="hook-event">PreInvocation</span>
+            <span class="hook-name">quota-and-gpu-router</span>
+            <span class="hook-brief">Routes GPU, Notebook, AI Studio &amp; Hub intents</span>
+          </button>
+          <button type="button" class="hook-stage" data-hook="pretool" aria-pressed="false">
+            <span class="hook-event">PreToolUse</span>
+            <span class="hook-name">secret-and-hygiene-guard</span>
+            <span class="hook-brief">Blocks secret leaks into Hub/Handoff writes</span>
+          </button>
+          <button type="button" class="hook-stage" data-hook="posttool" aria-pressed="false">
+            <span class="hook-event">PostToolUse</span>
+            <span class="hook-name">gpu-runcard-capture</span>
+            <span class="hook-brief">Logs Colab &amp; offload telemetry cleanly</span>
+          </button>
+          <button type="button" class="hook-stage" data-hook="stop" aria-pressed="false">
+            <span class="hook-event">Stop</span>
+            <span class="hook-name">closed-loop-checkpoint</span>
+            <span class="hook-brief">Advisory reminder or auto snapshot sync</span>
+          </button>
+        </div>
+
+        <div class="hook-detail-grid" aria-live="polite">
+          <div>
+            <span class="badge badge-blue" id="hk-matcher">Event: SessionStart &middot; Flat Handler</span>
+            <h3 id="hk-title" style="margin:0.55rem 0 0.4rem;">session-context-loader (hooks/session_start.py)</h3>
+            <p id="hk-desc" class="section-desc">
+              Runs once per conversation start using local disk only. Detects whether the open workspace is registered in projects.json or .ecosystem.json, counts local approved plans and pending Run Cards, checks colab-gpu-bridge / GEMINI_API_KEY / gemini-cli availability, and records the baseline git HEAD SHA.
+            </p>
+          </div>
+          <div>
+            <div class="code-wrap" style="margin-block:0;">
+              <div class="code-bar">
+                <span id="hk-label">Sample stdout JSON contract</span>
+                <button type="button" class="copy-btn" data-copy-target="hk-json">Copy</button>
+              </div>
+              <pre><code id="hk-json">{
+  "injectSteps": [
+    {
+      "systemMessage": {
+        "systemMessage": "[gemini-fullstack] Project: My App (hub=you/gemini-fullstack-hub) | Approved plans: 1\nCapabilities: colab-gpu=configured | gemini-cli=ready | stop_hook_mode=advisory"
+      }
+    }
+  ]
+}</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="stop-mode-bar">
+          <div>
+            <strong>Toggle <code class="inline">Stop</code> Hook Behavior Anytime:</strong>
+            <div class="section-desc" id="stop-mode-desc" style="font-size:0.88rem; margin-block-start:0.2rem;">
+              <strong>advisory (default):</strong> Logs milestone/GPU telemetry and lets Antigravity stop cleanly with zero surprise token burn.
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.65rem;">
+            <div class="seg-control" role="group" aria-label="Stop hook mode preview">
+              <button type="button" class="seg-btn" id="mode-advisory" aria-pressed="true">advisory</button>
+              <button type="button" class="seg-btn" id="mode-auto" aria-pressed="false">auto</button>
+            </div>
+            <button type="button" class="copy-btn" id="copy-stop-cmd" style="background:var(--surface-code); padding:0.48rem 0.75rem;">
+              Copy toggle CLI
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLAB GPU BRIDGE v1.2 INTEGRATION -->
+    <section class="section" id="colab">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Modular GPU Compute</div>
+          <h2>Integrated with <code class="inline">colab-gpu-bridge</code> v1.2</h2>
+          <p class="section-desc">
+            Rather than locking GPU rendering into a monolith, <code class="inline">gemini-fullstack</code> keeps <code class="inline">colab-gpu-bridge</code> modular and automatically triggers it for both <strong>Blender 3D Cycles</strong> and <strong>PyTorch / LoRA ML training</strong> — closing the loop via standardized <strong>Run Cards</strong>.
+          </p>
+        </div>
+
+        <div class="split-grid">
+          <div class="card">
+            <span class="badge badge-red">Hybrid Local + Colab GPU Routing</span>
+            <h3 style="margin-block-start:0.55rem;">Automatic Compute Selection</h3>
+            <p class="section-desc" style="font-size:0.9rem;">
+              Heavy binaries (<code class="inline">.blend</code>, renders, model weights, datasets) stay in Google Drive <code class="inline">ML-Hub/</code>; only compact numeric metrics (&lt;= 16 KiB) sync to your private GitHub Hub and Google Sheets.
+            </p>
+            <ul class="route-list">
+              <li><span>Mesh inspection, format conversion, Workbench</span><span class="badge badge-blue">Local CPU</span></li>
+              <li><span>Blender Cycles (&gt;64 samples, &gt;=1080p, animations)</span><span class="badge badge-red">Colab GPU</span></li>
+              <li><span>PyTorch / LoRA / Fine-tuning (<code class="inline">ml</code> subcommand)</span><span class="badge badge-red">Colab CUDA</span></li>
+              <li><span>AI 3D Generation (TripoSR, Hunyuan3D, upscalers)</span><span class="badge badge-red">Colab CUDA</span></li>
+              <li><span>Offline / Hub unreachable</span><span class="badge badge-amber">pending_runcards/</span></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="badge badge-green">Standardized Schema v1 &middot; &lt;= 16 KiB</span>
+            <h3 style="margin-block-start:0.55rem;">Auto-Emitted Run Card JSON</h3>
+            <p class="section-desc" style="font-size:0.9rem;">
+              Readable directly by Antigravity, Gemini Web App (<code class="inline">fullstack-planner</code>), and exportable as a 9-column Google Sheets benchmark row.
+            </p>
+            <div class="code-wrap" style="margin-block-end:0;">
+              <div class="code-bar">
+                <span>projects/my-model/runs/20261204T104500Z-lora-r16.json</span>
+                <button type="button" class="copy-btn" data-copy-target="runcard-json">Copy</button>
+              </div>
+              <pre><code id="runcard-json">{
+  "version": 1,
+  "project": "My Model",
+  "project_slug": "my-model",
+  "run_id": "lora-r16",
+  "kind": "ml",
+  "created_at": "2026-12-04T10:45:00Z",
+  "gpu": "NVIDIA L4, 23034 MiB",
+  "elapsed_sec": 184.2,
+  "metrics": {
+    "eval_loss": 0.384,
+    "accuracy": 0.931,
+    "samples_per_sec": 148.5
+  },
+  "artifacts": ["metrics.json", "checkpoint_best.pt"],
+  "drive_path": "/content/drive/MyDrive/ML-Hub/my-model",
+  "notes": "2 epochs, rank 16, cosine LR schedule"
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-TIER QUICK START TABS -->
+    <section class="section" id="quickstart">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Progressive Onboarding</div>
+          <h2>3-Tier Quick Start (Works Immediately on Day 1)</h2>
+          <p class="section-desc">
+            Start in two minutes at $0 with zero GCP setup and zero API keys, then layer on extra quota pools whenever you want them.
+          </p>
+        </div>
+
+        <div class="tabs-shell" id="quickstart-tabs">
+          <div class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Onboarding tiers">
+            <button type="button" role="tab" id="tab-t0" aria-selected="true" focusgroupstart>Tier 0: Day 1 ($0 Core)</button>
+            <button type="button" role="tab" id="tab-t1" aria-selected="false">Tier 1: Quota Offload</button>
+            <button type="button" role="tab" id="tab-t2" aria-selected="false">Tier 2: Hosted GCP MCP</button>
+          </div>
+
+          <div class="tab-panels">
+            <div role="tabpanel" aria-labelledby="tab-t0" tabindex="0">
+              <div class="panel-inner">
+                <ol class="step-list">
+                  <li>
+                    <strong>Install the plugin into Antigravity</strong> (pure Python stdlib — zero <code class="inline">uv</code> or <code class="inline">pip</code> required):
+                    <div class="code-wrap">
+                      <div class="code-bar"><span>PowerShell</span><button type="button" class="copy-btn" data-copy-target="t0-c1">Copy</button></div>
+                      <pre><code id="t0-c1">python scripts\install_plugin.py --dry-run
+python scripts\install_plugin.py</code></pre>
+                    </div>
+                  </li>
+                  <li>
+                    <strong>Bootstrap your private GitHub Hub (<code class="inline">1A-github</code>)</strong> via authenticated <code class="inline">gh</code> CLI:
+                    <div class="code-wrap">
+                      <div class="code-bar"><span>PowerShell</span><button type="button" class="copy-btn" data-copy-target="t0-c2">Copy</button></div>
+                      <pre><code id="t0-c2">gh auth status
+python scripts\setup_hub_repo.py</code></pre>
+                    </div>
+                  </li>
+                  <li>
+                    <strong>Upload <code class="inline">web-skills/fullstack-planner/SKILL.md</code> once</strong> inside <code class="inline">gemini.google.com</code> &rarr; <em>Customize &rarr; Skills</em> (connect GitHub MCP or use the worldwide Google Drive <code class="inline">AGY-Handoff/</code> fallback via the official <code class="inline">gdrive</code> + <code class="inline">gdocs</code> plugins).
+                  </li>
+                  <li>
+                    <strong>Verify health &amp; register your first repo:</strong>
+                    <div class="code-wrap">
+                      <div class="code-bar"><span>PowerShell</span><button type="button" class="copy-btn" data-copy-target="t0-c3">Copy</button></div>
+                      <pre><code id="t0-c3">$PLUGIN = "$HOME\.gemini\config\plugins\gemini-fullstack"
+python "$PLUGIN\fullstack.py" doctor
+python "$PLUGIN\fullstack.py" register --project "My Project" --repo "."</code></pre>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="tab-t1" hidden="until-found">
+              <div class="panel-inner">
+                <ol class="step-list">
+                  <li>
+                    <strong>Path A — Google AI Studio Web App (Google AI Pro, $0 API Key):</strong> Stage secret-linted 1M+ token context, AI Studio Build prompts, or media specs into Drive/Hub ready for <code class="inline">aistudio.google.com</code>:
+                    <div class="code-wrap">
+                      <div class="code-bar"><span>PowerShell</span><button type="button" class="copy-btn" data-copy-target="t1-c1">Copy</button></div>
+                      <pre><code id="t1-c1">python "$HOME\.gemini\config\plugins\gemini-fullstack\fullstack.py" offload `
+  --provider aistudio-web --project my-app `
+  --prompt "Audit architecture and generate a prototype spec" `
+  --input README.md --push-to-hub</code></pre>
+                    </div>
+                  </li>
+                  <li>
+                    <strong>Path B — <code class="inline">@google/gemini-cli</code> (~1,000–1,500 req/day Google Account Quota):</strong> Install once, sign in with your Google account, and let <code class="inline">--provider auto</code> offload bulk summaries and reviews headlessly:
+                    <div class="code-wrap">
+                      <div class="code-bar"><span>PowerShell</span><button type="button" class="copy-btn" data-copy-target="t1-c2">Copy</button></div>
+                      <pre><code id="t1-c2">npm install -g @google/gemini-cli
+gemini   # sign in once with your Google account
+python "$HOME\.gemini\config\plugins\gemini-fullstack\fullstack.py" offload `
+  --provider gemini-cli --prompt "Summarize failing test logs" --input test.log</code></pre>
+                    </div>
+                  </li>
+                  <li>
+                    <strong>Path C — Optional Gemini API (<code class="inline">GEMINI_API_KEY</code>):</strong> Automatically activated if you set <code class="inline">GEMINI_API_KEY</code> (or install <code class="inline">gemini-api</code> CLI) for scripted batch extraction, video/TTS/image generation, or background Deep Research.
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="tab-t2" hidden="until-found">
+              <div class="panel-inner">
+                <ol class="step-list">
+                  <li>
+                    <strong>Enable official managed MCP endpoints</strong> (<code class="inline">notebook.googleapis.com/mcp</code> and <code class="inline">colaboratory.googleapis.com/mcp</code>) once you install <code class="inline">gcloud</code> and authenticate your user ADC credentials:
+                    <div class="code-wrap">
+                      <div class="code-bar"><span>PowerShell</span><button type="button" class="copy-btn" data-copy-target="t2-c1">Copy</button></div>
+                      <pre><code id="t2-c1">gcloud auth application-default login `
+  --scopes="https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/notebook,https://www.googleapis.com/auth/colaboratory"</code></pre>
+                    </div>
+                  </li>
+                  <li>
+                    <strong>Bootstrap the isolated MCP venv &amp; materialize <code class="inline">mcp_config.json</code>:</strong> Creates <code class="inline">~/.gemini/fullstack/mcp_venv</code> (strictly isolated from global Python) with proactive &lt;300s ADC token refresh, Windows mtime reload, and single-retry 401 recovery:
+                    <div class="code-wrap">
+                      <div class="code-bar"><span>PowerShell</span><button type="button" class="copy-btn" data-copy-target="t2-c2">Copy</button></div>
+                      <pre><code id="t2-c2">python "$HOME\.gemini\config\plugins\gemini-fullstack\fullstack.py" enable-mcp `
+  --gcp-project YOUR_GCP_PROJECT_ID</code></pre>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESPONSIVE SEARCHABLE CLI REFERENCE -->
+    <section class="section" id="cli">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Unified Control Surface</div>
+          <h2>CLI Reference (<code class="inline">fullstack.py</code>)</h2>
+          <p class="section-desc">
+            Every subcommand supports <code class="inline">--json</code> for machine-readable agent output and <code class="inline">--dry-run</code> where state mutates.
+          </p>
+        </div>
+
+        <div class="table-toolbar">
+          <label class="sr-only" for="cli-filter">Filter CLI commands</label>
+          <input type="search" id="cli-filter" class="filter-input" placeholder="Filter commands (e.g. snapshot, offload, stop, gpu)...">
+          <span class="table-count" id="cli-count" aria-live="polite">Showing 12 of 12 commands</span>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="cli-caption" class="table-wrapper">
+          <table class="cli-table" id="cli-table">
+            <caption id="cli-caption">gemini-fullstack unified CLI subcommands</caption>
+            <thead>
+              <tr>
+                <th scope="col">Subcommand</th>
+                <th scope="col">Tier / Pool</th>
+                <th scope="col">What It Does</th>
+                <th scope="col">Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-search="doctor health status pools check">
+                <th scope="row">doctor</th>
+                <td><span class="badge badge-blue">All Tiers</span></td>
+                <td>Audits GitHub Hub, Drive/Docs plugins, Colab GPU bridge, Gemini CLI, AI Studio API/Web, and GCP ADC readiness.</td>
+                <td><code class="inline">fullstack.py doctor --json</code></td>
+              </tr>
+              <tr data-search="config settings stop mode advisory auto hub repo">
+                <th scope="row">config</th>
+                <td><span class="badge badge-blue">Core</span></td>
+                <td>Reads or updates <code class="inline">settings.json</code>, including toggling <code class="inline">--stop-mode advisory|auto</code>.</td>
+                <td><code class="inline">fullstack.py config --stop-mode auto</code></td>
+              </tr>
+              <tr data-search="init register project repo ecosystem">
+                <th scope="row">init / register</th>
+                <td><span class="badge badge-blue">Core</span></td>
+                <td>Registers a repo in <code class="inline">projects.json</code> (and optionally writes <code class="inline">.ecosystem.json</code>) for hooks and sync.</td>
+                <td><code class="inline">fullstack.py register --project "App" --repo .</code></td>
+              </tr>
+              <tr data-search="status quota ledger pending runcards plans">
+                <th scope="row">status</th>
+                <td><span class="badge badge-blue">Core</span></td>
+                <td>Shows active workspace project, pending local plans, queued Run Cards, and daily UTC quota counters.</td>
+                <td><code class="inline">fullstack.py status --json</code></td>
+              </tr>
+              <tr data-search="pull sync plans github inbox handoff archive">
+                <th scope="row">pull</th>
+                <td><span class="badge badge-violet">GitHub Hub</span></td>
+                <td>Pulls <code class="inline">status: approved</code> plans from Hub inbox, lints secrets, archives remote copies to <code class="inline">inbox/old/</code>.</td>
+                <td><code class="inline">fullstack.py pull --status approved</code></td>
+              </tr>
+              <tr data-search="push-snapshot snapshot index github web amnesia">
+                <th scope="row">push-snapshot</th>
+                <td><span class="badge badge-violet">GitHub Hub</span></td>
+                <td>Secret-lints (&lt;=16 KiB) and uploads <code class="inline">projects/&lt;slug&gt;/snapshot.md</code> while refreshing <code class="inline">projects/INDEX.md</code>.</td>
+                <td><code class="inline">fullstack.py push-snapshot --project app --file snap.md</code></td>
+              </tr>
+              <tr data-search="log-run runcard colab gpu ml blender metrics">
+                <th scope="row">log-run</th>
+                <td><span class="badge badge-red">Colab / Hub</span></td>
+                <td>Validates a v1 JSON Run Card (&lt;=16 KiB, finite metrics) and uploads it to <code class="inline">projects/&lt;slug&gt;/runs/</code>.</td>
+                <td><code class="inline">fullstack.py log-run --file runcard.json</code></td>
+              </tr>
+              <tr data-search="offload ai studio web pro gemini-cli api quota">
+                <th scope="row">offload</th>
+                <td><span class="badge badge-amber">AI Studio / CLI</span></td>
+                <td>Secret-scans inputs and dispatches to <code class="inline">auto</code>, <code class="inline">gemini-cli</code>, <code class="inline">aistudio-api</code>, or <code class="inline">aistudio-web</code> packet.</td>
+                <td><code class="inline">fullstack.py offload --provider auto --prompt "..."</code></td>
+              </tr>
+              <tr data-search="detour notebook notebooklm research audio overview">
+                <th scope="row">detour</th>
+                <td><span class="badge badge-green">Notebook</span></td>
+                <td>Packages active dilemma/traces into a clean Gemini Notebook source file + optional Hub snapshot so you switch quota cleanly.</td>
+                <td><code class="inline">fullstack.py detour --project app --title "Auth bug"</code></td>
+              </tr>
+              <tr data-search="hygiene archive old drafts cleanup secret scan">
+                <th scope="row">hygiene</th>
+                <td><span class="badge badge-blue">Maintenance</span></td>
+                <td>Archives implemented handoff notes older than 14 days into <code class="inline">old/</code> (zero deletes) and scans for secrets.</td>
+                <td><code class="inline">fullstack.py hygiene --dry-run</code></td>
+              </tr>
+              <tr data-search="enable-mcp mcp gcloud adc notebook colab proxy">
+                <th scope="row">enable-mcp</th>
+                <td><span class="badge badge-amber">Tier 2 MCP</span></td>
+                <td>Creates isolated <code class="inline">mcp_venv</code> and renders <code class="inline">mcp_config.json</code> for official Notebook &amp; Colab MCP endpoints.</td>
+                <td><code class="inline">fullstack.py enable-mcp --gcp-project ID</code></td>
+              </tr>
+              <tr data-search="colab blender ml pytorch gpu render bridge">
+                <th scope="row">colab_bridge.py ml|blender</th>
+                <td><span class="badge badge-red">Colab Bridge v1.2</span></td>
+                <td>Runs headless Blender Cycles or PyTorch ML on Colab GPU, saves heavy outputs to Drive, and auto-logs a Run Card.</td>
+                <td><code class="inline">colab_bridge.py ml --script train.py --project app --log-to-hub</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECURITY GUARDRAILS & FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Safety &amp; Compliance</div>
+          <h2>ToS Guardrails &amp; Frequently Asked Questions</h2>
+          <p class="section-desc">
+            Designed from first principles to respect Google Terms of Service, protect credentials, and stay resilient on Windows, macOS, and Linux.
+          </p>
+        </div>
+
+        <div class="guardrails-grid">
+          <div class="guard-card">
+            <span class="badge badge-green">ToS Safe</span>
+            <h3>Zero UI Scraping</h3>
+            <p>Never automates consumer web DOMs or calls private endpoints. Uses official CLIs, official managed MCP servers, and clean file handoffs.</p>
+          </div>
+          <div class="guard-card">
+            <span class="badge badge-blue">Auth Isolation</span>
+            <h3>Strict ADC Boundary</h3>
+            <p>Never reads internal Antigravity OAuth tokens or browser cookies. Optional Tier 2 proxies call <code class="inline">google.auth.default()</code> exclusively.</p>
+          </div>
+          <div class="guard-card">
+            <span class="badge badge-red">Secret Shield</span>
+            <h3>Pre-Write &amp; Pre-Upload Scan</h3>
+            <p>Both <code class="inline">PreToolUse</code> hooks and <code class="inline">core/linter.py</code> reject API keys, PATs, PEM blocks, and raw credentials before bytes land.</p>
+          </div>
+          <div class="guard-card">
+            <span class="badge badge-amber">Zero Bloat</span>
+            <h3>Binaries Stay in Drive</h3>
+            <p>Weights, datasets, <code class="inline">.blend</code> files, and videos live in Google Drive <code class="inline">ML-Hub/</code>; GitHub Hub stores only small Markdown &amp; JSON.</p>
+          </div>
+          <div class="guard-card">
+            <span class="badge badge-violet">Resilient</span>
+            <h3>Never-Delete &amp; Fail-Open</h3>
+            <p>Replaced files archive safely into collision-proof <code class="inline">old/</code> folders, and every hook fails open under 150ms.</p>
+          </div>
+        </div>
+
+        <div class="faq-header-row">
+          <h3 id="faq-heading" style="margin:0; font-size:1.25rem;">Frequently Asked Questions</h3>
+          <button type="button" class="accordion-toggle-all" id="faq-toggle-all" aria-expanded="false">
+            <span class="label-expand">Expand all</span>
+            <span class="label-collapse">Collapse all</span>
+          </button>
+        </div>
+
+        <section class="accordion" id="faq-accordion" aria-labelledby="faq-heading">
+          <details>
+            <summary>Do I need a Google Cloud billing account or API key to start?</summary>
+            <div class="faq-answer">
+              No. <strong>Tier 0</strong> works immediately at $0 using your authenticated <code class="inline">gh</code> CLI (private GitHub Hub), Google Drive/Docs/Sheets plugins, your existing Google AI Pro web subscriptions (Gemini Web App, AI Studio Web, Notebook, Colab), and <code class="inline">colab-gpu-bridge</code> v1.2. API keys and GCP ADC are purely optional Tier 1 and Tier 2 upgrades.
+            </div>
+          </details>
+          <details>
+            <summary>What if Gemini Web App Developer Mode MCP connectors aren't rolled out in my region yet?</summary>
+            <div class="faq-answer">
+              Every workflow supports <strong>Path 1B (Google Drive &amp; Docs)</strong> as a first-class worldwide fallback. In Gemini Web App, click <em>Export to Docs</em> into <code class="inline">My Drive/AGY-Handoff/</code>; Antigravity pulls and normalizes the plan cleanly via the official <code class="inline">gdrive</code> and <code class="inline">gdocs</code> plugins.
+            </div>
+          </details>
+          <details>
+            <summary>How do I use my AI Studio Web App &amp; Google AI Pro subscription without an API key?</summary>
+            <div class="faq-answer">
+              Run <code class="inline">fullstack.py offload --provider aistudio-web</code> (or let <code class="inline">--provider auto</code> select it when no API key is set). It builds a clean, secret-scanned Markdown bundle with your prompt and attached source files, stages it locally and optionally in your GitHub Hub / Drive, ready to drop straight into <code class="inline">aistudio.google.com</code> for 1M+ token context debugging or AI Studio Build prototyping.
+            </div>
+          </details>
+          <details>
+            <summary>How is this different from Obsidian-only handoff setups?</summary>
+            <div class="faq-answer">
+              Obsidian is completely optional. By default, <code class="inline">gemini-fullstack</code> stores local plans as clean plain Markdown in <code class="inline">~/.gemini/fullstack/handoffs/&lt;slug&gt;/</code> with no forced 2–5 letter tag prefixes and no banned-word prose filters. If you do use Obsidian, you can opt in anytime via <code class="inline">fullstack.py config --memory-mode obsidian --obsidian-vault "&lt;path&gt;"</code>.
+            </div>
+          </details>
+          <details>
+            <summary>Why is colab-gpu-bridge kept as a separate modular plugin?</summary>
+            <div class="faq-answer">
+              Following Antigravity's single-purpose plugin design, keeping <code class="inline">colab-gpu-bridge</code> v1.2 independent means toggling off full-stack hooks never breaks standalone Blender 3D rendering or PyTorch jobs. When both plugins are active, <code class="inline">gemini-fullstack</code> hooks automatically route ML/3D intents to <code class="inline">colab-gpu-bridge</code> and ingest its emitted Run Cards into your Hub.
+            </div>
+          </details>
+          <details>
+            <summary>How do I switch the Stop hook between "advisory" and "auto" modes?</summary>
+            <div class="faq-answer">
+              Run one command — no JSON editing needed: <code class="inline">python "$HOME\.gemini\config\plugins\gemini-fullstack\fullstack.py" config --stop-mode auto</code> (or <code class="inline">--stop-mode advisory</code> to switch back). The hook checks <code class="inline">continuationActive</code> and a per-session flag so it can never trigger an infinite loop.
+            </div>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>gemini-fullstack</strong> &middot; Closed-Loop Google AI Pro Orchestrator for Antigravity
+      </div>
+      <div class="footer-links">
+        <a href="#architecture">Architecture</a>
+        <a href="#router">Quota Router</a>
+        <a href="#hooks">Lifecycle Hooks</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="#cli">CLI Reference</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      // 1. Accessible 2-state Dark Mode Toggle (modern-web-guidance dark-mode-toggle)
+      const metaScheme = document.querySelector('meta[name="color-scheme"]');
+      const themeBtn = document.getElementById("theme-toggle");
+      const getSystemScheme = () => window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+
+      const applyScheme = (stored) => {
+        metaScheme.content = (stored === "light" || stored === "dark") ? stored : "light dark";
+      };
+
+      themeBtn.addEventListener("click", () => {
+        let currentStored = null;
+        try { currentStored = localStorage.getItem("color-scheme"); } catch {}
+        const rendered = (currentStored === "light" || currentStored === "dark") ? currentStored : getSystemScheme();
+        const target = rendered === "dark" ? "light" : "dark";
+        const systemNow = getSystemScheme();
+        try {
+          if (target === systemNow) {
+            localStorage.removeItem("color-scheme");
+            applyScheme(null);
+          } else {
+            localStorage.setItem("color-scheme", target);
+            applyScheme(target);
+          }
+        } catch {
+          applyScheme(target);
+        }
+      });
+
+      window.addEventListener("storage", (e) => {
+        if (e.key === "color-scheme") applyScheme(e.newValue);
+      });
+
+      // 2. Copy-to-Clipboard helper
+      const copyText = async (text, btn) => {
+        const original = btn.textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = "Copied!";
+        } catch {
+          btn.textContent = "Select & Copy";
+        }
+        window.setTimeout(() => { btn.textContent = original; }, 1600);
+      };
+
+      document.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-copy-target]");
+        if (!btn) return;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        if (target) copyText(target.textContent, btn);
+      });
+
+      // 3. Interactive Ecosystem Explorer
+      const NODES = {
+        "antigravity": {
+          badge: "Core Orchestrator", badgeClass: "badge-blue",
+          title: "Antigravity IDE + Lifecycle Hooks",
+          summary: "Local builder and control loop. Runs 5 fail-open lifecycle hooks (<150ms), manages plain Markdown handoffs in ~/.gemini/fullstack/handoffs/, and routes heavy or bulk tasks to separate Google quota pools.",
+          quota: "Antigravity Pro / Ultra", bridge: "Native Plugin + Hooks",
+          bullets: [
+            "Zero-touch source repos: plans stay in ~/.gemini/fullstack/handoffs/<slug>/",
+            "Auto-routes ML/Blender GPU jobs to colab-gpu-bridge v1.2",
+            "Secret-scans every snapshot, plan, offload packet, and Run Card"
+          ],
+          cmd: 'python fullstack.py register --project "My App" --repo "."'
+        },
+        "github-hub": {
+          badge: "1A-github Control Plane", badgeClass: "badge-violet",
+          title: "Private GitHub Hub Repo",
+          summary: "Dedicated private repository (<you>/gemini-fullstack-hub) storing lightweight text/JSON state cleanly per project so actual code repos remain 100% untouched.",
+          quota: "$0 Free Private GitHub", bridge: "gh CLI / GitHub MCP",
+          bullets: [
+            "Auto-maintained projects/INDEX.md for instant web planner discovery",
+            "projects/<slug>/{snapshot.md, inbox/, inbox/old/, runs/, offloads/}",
+            "Copy-before-delete inbox archiving guarantees zero lost plan history"
+          ],
+          cmd: "python scripts\\setup_hub_repo.py"
+        },
+        "drive-suite": {
+          badge: "Workspace Data Spine", badgeClass: "badge-green",
+          title: "Google Drive, Docs & Sheets",
+          summary: "Heavy binary warehouse (ML-Hub/), worldwide $0 fallback plan bridge (AGY-Handoff/), AI Studio staging shelf, and structured Google Sheets Run Card comparison ledger.",
+          quota: "Google AI Pro 2 TB Storage", bridge: "Official gdrive / gdocs / gsheets",
+          bullets: [
+            "ML-Hub/{datasets,checkpoints,renders,media,colab-runs}/ keeps binaries out of Git",
+            "AGY-Handoff/ works globally even where Web MCP Developer Mode isn't active",
+            "9-column Run Card row formatter feeds Google Sheets experiment tables"
+          ],
+          cmd: 'python fullstack.py hygiene --dry-run'
+        },
+        "gemini-web": {
+          badge: "Planning & Strategy Pool", badgeClass: "badge-blue",
+          title: "Gemini Web App (fullstack-planner)",
+          summary: "Upload web-skills/fullstack-planner/SKILL.md once to gemini.google.com. Reads your live 1-page snapshot and recent GPU Run Cards before drafting Phase-2 plans on desktop or mobile.",
+          quota: "Consumer Google AI Pro / Ultra", bridge: "GitHub MCP (1A) or Docs (1B)",
+          bullets: [
+            "Eliminates web chat amnesia via <=16 KiB live project snapshots",
+            "Saves timestamped (-YYYYMMDD-HHMM.md) plans directly into Hub inbox/",
+            "Attaches Gemini Notebooks for grounded architectural planning"
+          ],
+          cmd: "python fullstack.py pull --status approved"
+        },
+        "ai-studio": {
+          badge: "Multimodal & Long-Context Pool", badgeClass: "badge-amber",
+          title: "Google AI Studio (Web Pro + Optional API)",
+          summary: "Works with zero API key via clean staged packets for aistudio.google.com (1M+ token debugging, AI Studio Build web prototyping, video/PDF analysis) and upgrades seamlessly if GEMINI_API_KEY is set.",
+          quota: "AI Studio Web Pro / API Tier", bridge: "Staged Packets / REST / CLI",
+          bullets: [
+            "Path A (Web Pro): secret-scanned prompt + context bundle pushed to Drive/Hub",
+            "Path C (Optional API): pure-stdlib REST client with 429/503 exponential backoff",
+            "Daily UTC quota ledger tracks usage against configurable soft caps"
+          ],
+          cmd: 'python fullstack.py offload --provider aistudio-web --project my-app --prompt "Review design" --input README.md --push-to-hub'
+        },
+        "gemini-cli": {
+          badge: "Bonus Headless Pool", badgeClass: "badge-amber",
+          title: "@google/gemini-cli",
+          summary: "Google's official terminal agent provides an independent Google-account daily quota (~1,000–1,500 req/day) ideal for non-interactive log triage, repo summaries, and second-opinion reviews.",
+          quota: "~1,000–1,500 req/day (Google Auth)", bridge: "gemini -p --output-format json",
+          bullets: [
+            "Completely independent of Antigravity and AI Studio API quotas",
+            "Auto-selected by --provider auto when installed and under soft cap",
+            "Windows long-prompt stdin fallback avoids command-line length errors"
+          ],
+          cmd: 'python fullstack.py offload --provider gemini-cli --prompt "Triage failing tests" --input test.log'
+        },
+        "notebook": {
+          badge: "Grounded Research Pool", badgeClass: "badge-green",
+          title: "Gemini Notebook (ex-NotebookLM)",
+          summary: "Source-grounded synthesis library with zero-hallucination Q&A and Audio Overviews. Pause Antigravity at 0 quota during hard design detours, research in Notebook, and return cleanly.",
+          quota: "Notebook Pro / Ultra", bridge: "Tier 1 Drive / Tier 2 ADC MCP",
+          bullets: [
+            "fullstack.py detour packages error traces + context into clean Markdown",
+            "Tier 2 adc_mcp_proxy.py connects directly to notebook.googleapis.com/mcp",
+            "Proactive <300s ADC token refresh + disk mtime reload prevents 60m drops"
+          ],
+          cmd: 'python fullstack.py detour --project my-app --title "Concurrency design" --push-snapshot'
+        },
+        "colab-gpu": {
+          badge: "Cloud CUDA Compute Pool", badgeClass: "badge-red",
+          title: "Google Colab GPU (colab-gpu-bridge v1.2)",
+          summary: "Modular companion plugin routing Blender 3D Cycles renders and PyTorch/LoRA ML training to T4/L4/A100 GPUs with async Cloudflare tunnel polling, Drive output sync, and automatic Run Card logging.",
+          quota: "Colab Pro / AI Pro Compute Units", bridge: "Async Bridge v1.2 / Colab MCP",
+          bullets: [
+            "Works on Day 1 with zero GCP billing via colab_gpu_bridge.ipynb",
+            "New ml subcommand + ml_train_template.py emit metrics.json -> runcard.json",
+            "Optional Tier 2 colaboratory.googleapis.com/mcp via adc_mcp_proxy.py"
+          ],
+          cmd: 'python colab_bridge.py ml --script train.py --project my-app --run-id lora-r16 --save-to-drive my-app --log-to-hub'
+        }
+      };
+
+      const ecoBtns = document.querySelectorAll(".eco-node");
+      const setEcoNode = (id) => {
+        const d = NODES[id];
+        if (!d) return;
+        ecoBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.node === id)));
+        const badge = document.getElementById("insp-badge");
+        badge.className = "badge " + d.badgeClass;
+        badge.textContent = d.badge;
+        document.getElementById("insp-title").textContent = d.title;
+        document.getElementById("insp-summary").textContent = d.summary;
+        document.getElementById("insp-quota").textContent = d.quota;
+        document.getElementById("insp-bridge").textContent = d.bridge;
+        const ul = document.getElementById("insp-bullets");
+        ul.textContent = "";
+        d.bullets.forEach(item => {
+          const li = document.createElement("li");
+          li.textContent = item;
+          ul.appendChild(li);
+        });
+        document.getElementById("insp-cmd").textContent = d.cmd;
+      };
+      ecoBtns.forEach(b => b.addEventListener("click", () => setEcoNode(b.dataset.node)));
+
+      // 4. Interactive Quota Router Simulator
+      const SCENARIOS = {
+        "gpu-ml": {
+          badge: "Google Colab GPU (T4 / L4 / A100)", badgeClass: "badge-red",
+          title: "Offload CUDA ML Training via colab-gpu-bridge v1.2",
+          why: "The PreInvocation hook detects ML/PyTorch/LoRA intent and triggers the modular colab-gpu-bridge plugin. Heavy checkpoints persist to Google Drive ML-Hub while a <=16 KiB JSON Run Card logs back to your private GitHub Hub.",
+          hook: "PreInvocation -> colab-gpu-bridge", artifact: "runcard.json -> GitHub Hub + Drive",
+          cmd: 'python "$HOME\\.gemini\\config\\plugins\\colab-gpu-bridge\\skills\\colab-gpu-bridge\\scripts\\colab_bridge.py" ml `\n  --script train_lora.py `\n  --project my-project `\n  --run-id lora-r16 `\n  --save-to-drive my-project `\n  --log-to-hub'
+        },
+        "blender-3d": {
+          badge: "Hybrid Local / Colab Cycles GPU", badgeClass: "badge-red",
+          title: "Auto-Route High-Sample Cycles 3D Render to Colab GPU",
+          why: "Lightweight previews run locally when Blender is installed; >=1080p, >64 samples, or multi-frame animations automatically offload to headless Colab CUDA/OptiX with visual PNG inspection and Drive archival.",
+          hook: "PreInvocation -> colab-gpu-bridge", artifact: "renders + scene.blend -> Drive + Run Card",
+          cmd: 'python "$HOME\\.gemini\\config\\plugins\\colab-gpu-bridge\\skills\\colab-gpu-bridge\\scripts\\colab_bridge.py" blender `\n  --script scene.py --target auto --engine CYCLES `\n  --samples 128 --resolution 1920x1080 `\n  --project studio-3d --save-to-drive studio-3d --log-to-hub'
+        },
+        "aistudio-web": {
+          badge: "Google AI Studio Web (AI Pro)", badgeClass: "badge-amber",
+          title: "Stage 1M+ Token / AI Studio Build Packet (Zero API Key)",
+          why: "PreInvocation routes massive-context PDF/video analysis or UI prototyping to ai-studio-offload. Secret-scanned context packets land in ~/.gemini/fullstack/offloads/ and your Hub/Drive ready for aistudio.google.com.",
+          hook: "PreInvocation -> ai-studio-offload", artifact: "offloads/ai-studio/*.md -> Drive / Hub",
+          cmd: 'python "$HOME\\.gemini\\config\\plugins\\gemini-fullstack\\fullstack.py" offload `\n  --provider aistudio-web --project my-app `\n  --prompt "Analyze spec and propose interactive UI layout" `\n  --input docs\\spec.md --push-to-hub'
+        },
+        "gemini-cli": {
+          badge: "@google/gemini-cli (~1,500 req/day)", badgeClass: "badge-amber",
+          title: "Headless Bulk Log Triage & Second-Opinion Code Review",
+          why: "Saves flagship Antigravity quota by delegating repetitive summarization, test log triage, and boilerplate checks to your independent Google-account Gemini CLI quota pool with structured JSON output.",
+          hook: "PreInvocation -> ai-studio-offload", artifact: "JSON / Markdown reply + quota ledger",
+          cmd: 'python "$HOME\\.gemini\\config\\plugins\\gemini-fullstack\\fullstack.py" offload `\n  --provider gemini-cli --task-type review `\n  --prompt "List root causes and top 3 fixes from CI log" `\n  --input ci_failure.log'
+        },
+        "notebook-detour": {
+          badge: "Gemini Notebook Research Pool", badgeClass: "badge-green",
+          title: "Zero-Quota Mid-Build Research Detour & Audio Overview",
+          why: "Packages your active debugging dilemma and design constraints into a clean Markdown source for notebook.google.com, refreshes your Hub snapshot, and pauses Antigravity at 0 quota while you explore Audio Overviews and cited Q&A.",
+          hook: "PreInvocation -> notebook-research", artifact: "notebook source + fresh snapshot.md",
+          cmd: 'python "$HOME\\.gemini\\config\\plugins\\gemini-fullstack\\fullstack.py" detour `\n  --project my-app --title "Event loop architecture" `\n  --body-file notes\\dilemma.md --push-snapshot'
+        },
+        "web-plan": {
+          badge: "Gemini Web App (fullstack-planner)", badgeClass: "badge-blue",
+          title: "Close the Loop from Web Planning Back to Antigravity",
+          why: "After Gemini Web App reads your live snapshot + Run Cards and saves an approved -YYYYMMDD-HHMM.md plan to your private GitHub Hub (or Drive AGY-Handoff), pull lints secrets, archives remote inbox, and lands it locally.",
+          hook: "SessionStart / PreInvocation -> hub-sync", artifact: "handoffs/<slug>/*.md + inbox/old/",
+          cmd: 'python "$HOME\\.gemini\\config\\plugins\\gemini-fullstack\\fullstack.py" pull --status approved'
+        }
+      };
+
+      const scBtns = document.querySelectorAll(".scenario-btn");
+      const setScenario = (id) => {
+        const s = SCENARIOS[id];
+        if (!s) return;
+        scBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.scenario === id)));
+        const badge = document.getElementById("rt-badge");
+        badge.className = "badge " + s.badgeClass;
+        badge.textContent = s.badge;
+        document.getElementById("rt-title").textContent = s.title;
+        document.getElementById("rt-why").textContent = s.why;
+        document.getElementById("rt-hook").textContent = s.hook;
+        document.getElementById("rt-artifact").textContent = s.artifact;
+        document.getElementById("rt-cmd").textContent = s.cmd;
+      };
+      scBtns.forEach(b => b.addEventListener("click", () => setScenario(b.dataset.scenario)));
+
+      // 5. Lifecycle Hooks Inspector + Stop Mode Toggle
+      const HOOKS = {
+        "session": {
+          matcher: "Event: SessionStart · Flat Handler · Timeout 5s",
+          title: "session-context-loader (hooks/session_start.py)",
+          desc: "Runs once per conversation start using local disk only (<150ms). Detects registered projects, counts local approved plans and pending Run Cards, checks colab-gpu-bridge / GEMINI_API_KEY / gemini-cli availability, and saves baseline git HEAD SHA.",
+          label: "Sample stdout JSON contract",
+          json: '{\n  "injectSteps": [\n    {\n      "systemMessage": {\n        "systemMessage": "[gemini-fullstack] Project: My App (hub=you/gemini-fullstack-hub) | Approved plans: 1\\nCapabilities: colab-gpu=configured | gemini-cli=ready | stop_hook_mode=advisory"\n      }\n    }\n  ]\n}'
+        },
+        "preinv": {
+          matcher: "Event: PreInvocation · invocationNum == 1 Only · Timeout 5s",
+          title: "quota-and-gpu-router (hooks/pre_invocation_router.py)",
+          desc: "Fires strictly on the first model invocation per user turn (never spams mid-loop). Classifies GPU/ML/Blender, Notebook research, AI Studio/Gemini CLI offload, and Hub sync intents into a single concise routing nudge.",
+          label: "Sample stdout JSON on GPU prompt",
+          json: '{\n  "injectSteps": [\n    {\n      "systemMessage": {\n        "systemMessage": "[gemini-fullstack router] Detected GPU/ML/3D workload -> activate colab-gpu-bridge (colab_bridge.py blender|ml|python) and pass --project + --log-to-hub."\n      }\n    }\n  ]\n}'
+        },
+        "pretool": {
+          matcher: "Event: PreToolUse · Matcher: write_file|edit_file · Timeout 5s",
+          title: "secret-and-hygiene-guard (hooks/pre_tool_guard.py)",
+          desc: "Inspects writes to ~/.gemini/fullstack/, handoffs/, offloads/, AGY-Handoff/, *snapshot.md, *runcard.json, and .ecosystem.json. Hard-denies leaked API keys, PATs, PEM keys, or raw passwords without echoing secret values; always returns explicit {\"decision\": \"allow\"} on clean writes and fail-open errors.",
+          label: "Sample deny / allow contract",
+          json: '// Clean file write (or fail-open):\n{"decision": "allow"}\n\n// Secret detected in protected hub/handoff write:\n{\n  "decision": "deny",\n  "reason": "Blocked by gemini-fullstack secret-and-hygiene-guard: detected possible secret (Google API key) in hub/handoff write."\n}'
+        },
+        "posttool": {
+          matcher: "Event: PostToolUse · Matcher: run_command · Timeout 5s",
+          title: "gpu-runcard-capture (hooks/post_tool_runcard.py)",
+          desc: "Silent no-op for normal shell commands. When colab_bridge.py, fullstack.py offload, or fullstack.py detour executes, appends structured telemetry to telemetry.jsonl and marks per-conversation GPU/offload state for the Stop hook without modifying tool output.",
+          label: "Telemetry JSONL event recorded",
+          json: '{"ts":"2026-12-04T10:45:01Z","event":"post_tool_runcard","kind":"colab_job","subcommand":"ml","ok":true}\n// Hook stdout (never alters tool result):\n{}'
+        },
+        "stop": {
+          matcher: "Event: Stop · Flat Handler · Loop-Guarded · Timeout 5s",
+          title: "closed-loop-checkpoint (hooks/stop_checkpoint.py)",
+          desc: "Checks continuationActive, terminationReason == NO_TOOL_CALL, fullyIdle, and per-session checkpoint_fired guards. In advisory mode (default), logs milestone/GPU activity and stops cleanly; in auto mode, triggers one concise snapshot/Run Card sync pass.",
+          label: "Advisory vs. Auto Stop output",
+          json: '// stop_hook_mode = "advisory" (default):\n{}\n\n// stop_hook_mode = "auto" (fires at most once per turn):\n{\n  "decision": "continue",\n  "reason": "gemini-fullstack (stop_hook_mode=auto): Milestone/GPU activity detected. Publish <=16 KiB snapshot and sync pending Run Cards."\n}'
+        }
+      };
+
+      const hkBtns = document.querySelectorAll(".hook-stage");
+      const setHook = (id) => {
+        const h = HOOKS[id];
+        if (!h) return;
+        hkBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.hook === id)));
+        document.getElementById("hk-matcher").textContent = h.matcher;
+        document.getElementById("hk-title").textContent = h.title;
+        document.getElementById("hk-desc").textContent = h.desc;
+        document.getElementById("hk-label").textContent = h.label;
+        document.getElementById("hk-json").textContent = h.json;
+      };
+      hkBtns.forEach(b => b.addEventListener("click", () => setHook(b.dataset.hook)));
+
+      let currentStopMode = "advisory";
+      const btnAdv = document.getElementById("mode-advisory");
+      const btnAuto = document.getElementById("mode-auto");
+      const stopDesc = document.getElementById("stop-mode-desc");
+      const copyStopBtn = document.getElementById("copy-stop-cmd");
+
+      const updateStopPreview = (mode) => {
+        currentStopMode = mode;
+        btnAdv.setAttribute("aria-pressed", String(mode === "advisory"));
+        btnAuto.setAttribute("aria-pressed", String(mode === "auto"));
+        if (mode === "auto") {
+          stopDesc.innerHTML = '<strong>auto (opt-in):</strong> Automatically requests one clean snapshot push &amp; Run Card sync when commits or Colab GPU jobs finish.';
+        } else {
+          stopDesc.innerHTML = '<strong>advisory (default):</strong> Logs milestone/GPU telemetry and lets Antigravity stop cleanly with zero surprise token burn.';
+        }
+      };
+      btnAdv.addEventListener("click", () => updateStopPreview("advisory"));
+      btnAuto.addEventListener("click", () => updateStopPreview("auto"));
+      copyStopBtn.addEventListener("click", () => {
+        const cmd = `python "$HOME\\.gemini\\config\\plugins\\gemini-fullstack\\fullstack.py" config --stop-mode ${currentStopMode}`;
+        copyText(cmd, copyStopBtn);
+      });
+
+      // 6. Accessible Tabs (modern-web-guidance tabs: aria-selected, focusgroupstart, hidden=until-found + beforematch)
+      const tabRoot = document.getElementById("quickstart-tabs");
+      const tabs = Array.from(tabRoot.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(tabRoot.querySelectorAll('[role="tabpanel"]'));
+
+      const selectTab = (targetTab, { focus = false } = {}) => {
+        tabs.forEach((tab, idx) => {
+          const active = tab === targetTab;
+          tab.setAttribute("aria-selected", String(active));
+          tab.toggleAttribute("focusgroupstart", active);
+          tab.tabIndex = active ? 0 : -1;
+          const panel = panels[idx];
+          if (active) {
+            panel.hidden = false;
+            panel.tabIndex = 0;
+          } else {
+            panel.hidden = "until-found";
+            panel.removeAttribute("tabindex");
+          }
+        });
+        targetTab.scrollIntoView({ block: "nearest", inline: "nearest" });
+        if (focus) targetTab.focus();
+      };
+
+      tabs.forEach((tab, idx) => {
+        tab.tabIndex = idx === 0 ? 0 : -1;
+        tab.addEventListener("click", () => selectTab(tab));
+        tab.addEventListener("keydown", (e) => {
+          let next = null;
+          if (e.key === "ArrowRight") next = tabs[(idx + 1) % tabs.length];
+          else if (e.key === "ArrowLeft") next = tabs[(idx - 1 + tabs.length) % tabs.length];
+          else if (e.key === "Home") next = tabs[0];
+          else if (e.key === "End") next = tabs[tabs.length - 1];
+          if (next) {
+            e.preventDefault();
+            selectTab(next, { focus: true });
+          }
+        });
+      });
+
+      panels.forEach((panel, idx) => {
+        panel.addEventListener("beforematch", () => selectTab(tabs[idx]));
+      });
+
+      // 7. Live Searchable CLI Table
+      const filterInput = document.getElementById("cli-filter");
+      const cliRows = Array.from(document.querySelectorAll("#cli-table tbody tr"));
+      const cliCount = document.getElementById("cli-count");
+      filterInput.addEventListener("input", () => {
+        const q = filterInput.value.trim().toLowerCase();
+        let shown = 0;
+        cliRows.forEach(row => {
+          const hay = (row.dataset.search + " " + row.textContent).toLowerCase();
+          const match = !q || hay.includes(q);
+          row.hidden = !match;
+          if (match) shown++;
+        });
+        cliCount.textContent = `Showing ${shown} of ${cliRows.length} commands`;
+      });
+
+      // 8. Non-Exclusive FAQ Expand/Collapse All (modern-web-guidance accordion)
+      const faqAccordion = document.getElementById("faq-accordion");
+      const faqItems = Array.from(faqAccordion.querySelectorAll(":scope > details"));
+      const toggleAllBtn = document.getElementById("faq-toggle-all");
+
+      const syncFaqButton = () => {
+        const allOpen = faqItems.every(d => d.open);
+        toggleAllBtn.setAttribute("aria-expanded", String(allOpen));
+      };
+
+      toggleAllBtn.addEventListener("click", () => {
+        const expand = toggleAllBtn.getAttribute("aria-expanded") !== "true";
+        faqItems.forEach(d => { d.open = expand; });
+        syncFaqButton();
+      });
+
+      faqAccordion.addEventListener("toggle", (e) => {
+        if (e.target.matches("details")) syncFaqButton();
+      }, { capture: true });
+    })();
+  </script>
+</body>
+</html>

@@ -163,20 +163,25 @@ def emit_json(payload: dict[str, Any]) -> None:
     sys.stdout.flush()
 
 
-def run_hook(handler: Callable[[dict[str, Any]], dict[str, Any]]) -> None:
+def run_hook(
+    handler: Callable[[dict[str, Any]], dict[str, Any]],
+    *,
+    default_output: dict[str, Any] | None = None,
+) -> None:
     """Execute a hook handler with strict fail-open guarantees."""
+    fallback = dict(default_output) if isinstance(default_output, dict) else {}
     try:
         payload = read_stdin_payload()
         result = handler(payload)
         if not isinstance(result, dict):
-            result = {}
+            result = dict(fallback)
     except Exception:
-        result = {}
+        result = dict(fallback)
     try:
         emit_json(result)
     except Exception:
         try:
-            sys.stdout.write("{}\n")
+            sys.stdout.write(json.dumps(fallback, ensure_ascii=True) + "\n")
             sys.stdout.flush()
         except Exception:
             pass

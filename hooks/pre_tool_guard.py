@@ -1,9 +1,10 @@
 """Antigravity PreToolUse hook: secret-and-hygiene-guard.
 
 Blocks accidental secret leaks when writing/editing hub, handoff, offload,
-snapshot, runcard, or .ecosystem.json files, or when passing inline raw secrets
-to `fullstack.py push-snapshot|log-run|offload`. Returns `{}` for all non-blocked
-calls so normal user approval flows are never overridden.
+snapshot, runcard, or .ecosystem.json files (or if invoked on fullstack CLI
+commands). Always returns an explicit ``{"decision": "allow"}`` for clean
+tool calls because Antigravity requires ``decision`` on PreToolUse responses
+(an empty ``{}`` defaults to deny).
 """
 
 from __future__ import annotations
@@ -84,15 +85,19 @@ def _collect_write_text(tool_name: str, args: dict[str, Any]) -> str:
     return "\n".join(chunks)
 
 
+def _allow() -> dict[str, Any]:
+    return {"decision": "allow"}
+
+
 def handle(payload: dict[str, Any]) -> dict[str, Any]:
     tool_call = payload.get("toolCall")
     if not isinstance(tool_call, dict):
-        return {}
+        return _allow()
 
     tool_name = tool_call.get("name")
     args = tool_call.get("args")
     if not isinstance(tool_name, str) or not isinstance(args, dict):
-        return {}
+        return _allow()
 
     if tool_name in ("write_file", "edit_file"):
         target_path = ""
@@ -103,7 +108,7 @@ def handle(payload: dict[str, Any]) -> dict[str, Any]:
                 break
 
         if not _is_protected_path(target_path):
-            return {}
+            return _allow()
 
         text = _collect_write_text(tool_name, args)
         findings = common.detect_secrets(text)
@@ -116,7 +121,7 @@ def handle(payload: dict[str, Any]) -> dict[str, Any]:
                     f"detected possible secret ({label_summary}) in hub/handoff write."
                 ),
             }
-        return {}
+        return _allow()
 
     if tool_name == "run_command":
         cmd = ""
@@ -127,7 +132,7 @@ def handle(payload: dict[str, Any]) -> dict[str, Any]:
                 break
 
         if not cmd or not _FULLSTACK_SENSITIVE_CMD_RE.search(cmd):
-            return {}
+            return _allow()
 
         findings = common.detect_secrets(cmd)
         if findings:
@@ -139,13 +144,13 @@ def handle(payload: dict[str, Any]) -> dict[str, Any]:
                     f"detected possible secret ({label_summary}) in fullstack CLI command."
                 ),
             }
-        return {}
+        return _allow()
 
-    return {}
+    return _allow()
 
 
 def main() -> None:
-    common.run_hook(handle)
+    common.run_hook(handle, default_output={"decision": "allow"})
 
 
 if __name__ == "__main__":

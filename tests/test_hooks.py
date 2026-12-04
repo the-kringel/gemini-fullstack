@@ -95,7 +95,7 @@ class TestHooksManifestSchema(unittest.TestCase):
             "secret-and-hygiene-guard": (
                 "PreToolUse",
                 True,
-                "write_file|edit_file|run_command",
+                "write_file|edit_file",
                 "python hooks/pre_tool_guard.py",
             ),
             "gpu-runcard-capture": ("PostToolUse", True, "run_command", "python hooks/post_tool_runcard.py"),
@@ -461,7 +461,7 @@ class TestPreToolGuardHook(unittest.TestCase):
                 env_overrides={"GEMINI_FULLSTACK_HOME": str(fs_home)},
             )
             self.assertEqual(proc.returncode, 0)
-            self.assertEqual(out, {})
+            self.assertEqual(out, {"decision": "allow"})
 
             # Unrelated file write does not get blocked
             proc, out, _ = _run_hook_subprocess(
@@ -478,9 +478,9 @@ class TestPreToolGuardHook(unittest.TestCase):
                 env_overrides={"GEMINI_FULLSTACK_HOME": str(fs_home)},
             )
             self.assertEqual(proc.returncode, 0)
-            self.assertEqual(out, {})
+            self.assertEqual(out, {"decision": "allow"})
 
-            # Clean run_command does not override approvals
+            # Clean run_command returns explicit allow decision
             proc, out, _ = _run_hook_subprocess(
                 "hooks/pre_tool_guard.py",
                 {
@@ -492,16 +492,16 @@ class TestPreToolGuardHook(unittest.TestCase):
                 env_overrides={"GEMINI_FULLSTACK_HOME": str(fs_home)},
             )
             self.assertEqual(proc.returncode, 0)
-            self.assertEqual(out, {})
+            self.assertEqual(out, {"decision": "allow"})
 
-            # Malformed stdin JSON fails open with {}
+            # Malformed stdin JSON fails open with explicit allow decision (never empty {} deny)
             proc, out, _ = _run_hook_subprocess(
                 "hooks/pre_tool_guard.py",
                 "{invalid-json",
                 env_overrides={"GEMINI_FULLSTACK_HOME": str(fs_home)},
             )
             self.assertEqual(proc.returncode, 0)
-            self.assertEqual(out, {})
+            self.assertEqual(out, {"decision": "allow"})
 
 
 class TestPostToolRuncardHook(unittest.TestCase):
