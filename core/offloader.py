@@ -521,6 +521,9 @@ def _run_gemini_cli(
     if model:
         cmd.extend(["-m", model])
 
+    sub_env = dict(os.environ)
+    sub_env.setdefault("GEMINI_CLI_TRUST_WORKSPACE", "true")
+
     proc = subprocess.run(
         cmd,
         input=stdin_payload,
@@ -528,6 +531,7 @@ def _run_gemini_cli(
         text=True,
         encoding="utf-8",
         errors="replace",
+        env=sub_env,
         timeout=effective_timeout,
         check=False,
     )
